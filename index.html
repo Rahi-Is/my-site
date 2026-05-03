@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atyrau Infrastructure Watch — Urban Development & Crisis Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+/* ========== CSS VARIABLES ========== */
+:root {
+  --ink: #0d1b2a;
+  --deep: #122944;
+  --mid: #1e4976;
+  --steel: #2e6da4;
+  --sky: #4a9fd4;
+  --mist: #a8cce8;
+  --ice: #ddeef9;
+  --white: #f6f9fc;
+  --offwhite: #eef4fa;
+  --gray: #8099b3;
+  --light-gray: #c8d8e8;
+  --rust: #c0392b;
+  --amber: #e67e22;
+  --olive: #27ae60;
+  --sand: #f0e6cc;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --r: 6px;
+  --r-lg: 14px;
+  --shadow: 0 4px 24px rgba(13,27,42,0.10);
+  --shadow-lg: 0 12px 48px rgba(13,27,42,0.18);
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--offwhite); }
+::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 3px; }
+
+/* ========== NAVIGATION ========== */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(13,27,42,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(74,159,212,0.15);
+  transition: all 0.3s ease;
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 64px;
+}
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: 1.1rem; font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo span {
+  display: inline-block; width: 28px; height: 28px;
+  background: var(--sky); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+}
+.nav-links {
+  display: flex; gap: 0.2rem; align-items: center;
+}
+.nav-links a {
+  color: var(--mist); font-size: 0.82rem; font-weight: 500;
+  padding: 6px 14px; border-radius: 20px;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.nav-links a:hover { color: var(--white); background: rgba(74,159,212,0.18); }
+.nav-links a.active { color: var(--sky); }
+.nav-cta {
+  background: var(--sky); color: var(--ink) !important;
+  font-weight: 700 !important;
+  padding: 7px 16px !important;
+}
+.nav-cta:hover { background: var(--mist) !important; }
+.nav-mobile-btn {
+  display: none; background: none; border: none;
+  color: var(--white); font-size: 1.5rem; cursor: pointer; padding: 4px;
+}
+@media(max-width:860px) {
+  .nav-links { display: none; flex-direction: column; position: absolute;
+    top: 64px; left: 0; right: 0; background: rgba(13,27,42,0.98);
+    padding: 1rem; gap: 0.3rem; border-bottom: 1px solid rgba(74,159,212,0.15); }
+  .nav-links.open { display: flex; }
+  .nav-mobile-btn { display: block; }
+}
+
+/* ========== HERO ========== */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(155deg, #0d1b2a 0%, #122944 40%, #1a3d6b 70%, #1e4976 100%);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding-top: 64px;
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(var(--sky) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sky) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.hero-orb {
+  position: absolute; border-radius: 50%;
+  pointer-events: none;
+}
+.hero-orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(74,159,212,0.12) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  animation: float1 8s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(46,109,164,0.15) 0%, transparent 70%);
+  bottom: -80px; left: 10%;
+  animation: float2 10s ease-in-out infinite;
+}
+@keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,20px)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-25px)} }
+
+.hero-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 4rem 2rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  align-items: center; position: relative; z-index: 1;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(74,159,212,0.15); border: 1px solid rgba(74,159,212,0.3);
+  color: var(--sky); font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-tag::before { content:''; width:6px;height:6px;background:var(--sky);border-radius:50%;animation:pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800; color: var(--white);
+  line-height: 1.1; letter-spacing: -1.5px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-title em { font-style: normal; color: var(--sky); }
+.hero-sub {
+  margin-top: 1.2rem;
+  font-size: 1.05rem; color: var(--mist); line-height: 1.8;
+  font-weight: 300;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-stats {
+  display: flex; gap: 2rem; margin-top: 2.5rem;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.hero-stat { text-align: left; }
+.hero-stat-num {
+  font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+  color: var(--sky); line-height: 1;
+}
+.hero-stat-label { font-size: 0.75rem; color: var(--gray); margin-top: 2px; letter-spacing: 0.5px; }
+.hero-btns {
+  display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; border-radius: 8px;
+  font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 0.3px; cursor: pointer; transition: all 0.2s;
+  border: none;
+}
+.btn-primary { background: var(--sky); color: var(--ink); }
+.btn-primary:hover { background: var(--mist); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,159,212,0.4); }
+.btn-outline { background: transparent; color: var(--mist); border: 1px solid rgba(168,204,232,0.4); }
+.btn-outline:hover { background: rgba(168,204,232,0.08); border-color: var(--mist); }
+
+.hero-visual {
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-card-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.hero-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(74,159,212,0.2);
+  border-radius: var(--r-lg); padding: 1.4rem;
+  transition: all 0.3s;
+}
+.hero-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+.hero-card:first-child { grid-column: 1/-1; }
+.hero-card-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+.hero-card-title { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+.hero-card-text { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+.severity-badge {
+  display: inline-block; font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 10px; margin-top: 0.6rem;
+}
+.sev-critical { background: rgba(192,57,43,0.2); color: #e74c3c; }
+.sev-high { background: rgba(230,126,34,0.2); color: var(--amber); }
+.sev-med { background: rgba(168,204,232,0.2); color: var(--sky); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+@media(max-width:860px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-visual { display: none; }
+}
+
+/* ========== SECTION SHARED ========== */
+section { padding: 5rem 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.section-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--steel); margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::before { content:''; flex: 0 0 24px; height: 2px; background: var(--steel); }
+.section-title {
+  font-family: var(--font-head); font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800; letter-spacing: -1px; line-height: 1.15;
+  color: var(--ink);
+}
+.section-title span { color: var(--steel); }
+.section-desc {
+  font-size: 1rem; color: #4a6070; max-width: 680px; margin-top: 1rem; line-height: 1.8;
+}
+.section-header { margin-bottom: 3.5rem; }
+
+/* ========== QUICK NAV ========== */
+#quicknav {
+  background: var(--deep);
+  padding: 1.8rem 0;
+}
+.quicknav-grid {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+}
+.quicknav-item {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(74,159,212,0.2);
+  color: var(--mist); font-size: 0.83rem; font-weight: 500;
+  padding: 10px 20px; border-radius: 40px;
+  transition: all 0.2s; cursor: pointer;
+}
+.quicknav-item:hover { background: rgba(74,159,212,0.15); color: var(--white); border-color: var(--sky); }
+.quicknav-item span { font-size: 1.1rem; }
+
+/* ========== OVERVIEW CARDS ========== */
+#overview { background: var(--offwhite); }
+.overview-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;
+}
+.overview-card {
+  background: var(--white); border-radius: var(--r-lg);
+  padding: 2rem; border: 1px solid var(--ice);
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.overview-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.overview-card.c-roads::before { background: var(--steel); }
+.overview-card.c-water::before { background: var(--sky); }
+.overview-card.c-env::before { background: var(--olive); }
+.overview-card.c-urban::before { background: var(--amber); }
+.overview-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.ov-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+.ov-title { font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+.ov-text { font-size: 0.87rem; color: #556070; line-height: 1.7; }
+.ov-stat { margin-top: 1.2rem; font-family: var(--font-head); font-size: 1.5rem; font-weight: 800; color: var(--steel); }
+.ov-stat-label { font-size: 0.73rem; color: var(--gray); margin-top: 2px; }
+
+/* ========== PROBLEM SECTIONS ========== */
+.problem-section { border-top: 1px solid var(--ice); }
+.problem-section:nth-child(even) { background: var(--offwhite); }
+
+.prob-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+}
+.prob-grid.reverse { direction: rtl; }
+.prob-grid.reverse > * { direction: ltr; }
+
+.prob-illustration {
+  background: var(--deep);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* SVG Illustrations */
+.illus-roads { background: linear-gradient(160deg, #1a2a3a, #0d1b2a); }
+.illus-water { background: linear-gradient(160deg, #0d2b4a, #0d1b2a); }
+.illus-env   { background: linear-gradient(160deg, #1a2a1a, #0d1b0a); }
+.illus-urban { background: linear-gradient(160deg, #2a1a0a, #1a1005); }
+
+.prob-facts {
+  background: var(--ice); border-radius: var(--r-lg); padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+.prob-facts-title { font-family: var(--font-head); font-size: 0.85rem; font-weight: 700; color: var(--deep); margin-bottom: 1rem; letter-spacing: 0.5px; }
+.fact-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid rgba(74,159,212,0.15);
+  font-size: 0.84rem;
+}
+.fact-row:last-child { border-bottom: none; }
+.fact-label { color: #556070; }
+.fact-value { font-weight: 700; color: var(--deep); }
+.fact-bar-wrap { flex: 1; margin: 0 12px; height: 4px; background: var(--light-gray); border-radius: 2px; overflow: hidden; }
+.fact-bar { height: 100%; border-radius: 2px; background: var(--steel); }
+
+.prob-examples { margin-top: 1.5rem; }
+.example-item {
+  display: flex; gap: 1rem; padding: 1rem; border-radius: var(--r);
+  background: var(--white); border: 1px solid var(--ice);
+  margin-bottom: 0.8rem; transition: all 0.2s;
+}
+.example-item:hover { border-color: var(--mist); box-shadow: var(--shadow); }
+.ex-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.ex-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
+.ex-text { font-size: 0.8rem; color: #667080; line-height: 1.5; }
+
+@media(max-width:860px) {
+  .prob-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .prob-grid.reverse { direction: ltr; }
+}
+
+/* ========== MAP SECTION ========== */
+#map-section { background: var(--ink); color: var(--white); }
+#map-section .section-label { color: var(--sky); }
+#map-section .section-label::before { background: var(--sky); }
+#map-section .section-title { color: var(--white); }
+#map-section .section-title span { color: var(--sky); }
+#map-section .section-desc { color: var(--mist); }
+
+.map-wrap {
+  display: grid; grid-template-columns: 1fr 320px; gap: 2rem;
+}
+.map-container {
+  background: var(--deep); border-radius: var(--r-lg); overflow: hidden;
+  position: relative; min-height: 480px; border: 1px solid rgba(74,159,212,0.2);
+}
+#atyrau-map {
+  width: 100%; height: 480px;
+  background: #0d1e33;
+  position: relative; overflow: hidden;
+}
+.map-legend-sidebar {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.map-legend-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(74,159,212,0.2);
+  border-radius: var(--r-lg); padding: 1.2rem;
+}
+.legend-title { font-family: var(--font-head); font-size: 0.85rem; font-weight: 700; color: var(--sky); margin-bottom: 1rem; letter-spacing: 0.5px; }
+.legend-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.8rem; color: var(--mist); margin-bottom: 0.6rem; cursor: pointer;
+  transition: color 0.2s;
+}
+.legend-item:hover { color: var(--white); }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-dot.critical { background: #e74c3c; box-shadow: 0 0 6px rgba(231,76,60,0.6); }
+.legend-dot.high { background: var(--amber); box-shadow: 0 0 6px rgba(230,126,34,0.5); }
+.legend-dot.med { background: var(--sky); box-shadow: 0 0 6px rgba(74,159,212,0.5); }
+
+#map-detail-panel {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(74,159,212,0.2);
+  border-radius: var(--r-lg); padding: 1.4rem; display: none;
+}
+#map-detail-panel.active { display: block; }
+.detail-name { font-family: var(--font-head); font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.detail-type { font-size: 0.75rem; color: var(--gray); margin-bottom: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase; }
+.detail-desc { font-size: 0.82rem; color: var(--mist); line-height: 1.6; }
+.detail-close {
+  background: none; border: 1px solid rgba(74,159,212,0.3);
+  color: var(--gray); font-size: 0.75rem; padding: 4px 10px;
+  border-radius: 4px; cursor: pointer; margin-top: 0.8rem;
+  transition: all 0.2s;
+}
+.detail-close:hover { color: var(--white); border-color: var(--sky); }
+
+.map-pin {
+  position: absolute; transform: translate(-50%,-100%);
+  cursor: pointer; transition: transform 0.2s;
+}
+.map-pin:hover { transform: translate(-50%,-100%) scale(1.3); z-index: 10; }
+.pin-body {
+  width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+}
+.pin-body span { transform: rotate(45deg); font-size: 0.8rem; }
+.pin-critical .pin-body { background: #e74c3c; }
+.pin-high .pin-body { background: var(--amber); }
+.pin-med .pin-body { background: var(--sky); }
+.pin-label {
+  position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+  background: rgba(13,27,42,0.9); color: var(--white);
+  font-size: 0.68rem; font-weight: 600;
+  padding: 3px 8px; border-radius: 4px; white-space: nowrap;
+  opacity: 0; transition: opacity 0.2s; pointer-events: none;
+  border: 1px solid rgba(74,159,212,0.3);
+}
+.map-pin:hover .pin-label { opacity: 1; }
+
+.map-river {
+  position: absolute; background: rgba(74,159,212,0.3);
+  border-radius: 40px;
+}
+
+@media(max-width:860px) {
+  .map-wrap { grid-template-columns: 1fr; }
+}
+
+/* ========== CHARTS / DATA ========== */
+#analytics { background: var(--offwhite); }
+.charts-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;
+}
+.chart-card {
+  background: var(--white); border: 1px solid var(--ice);
+  border-radius: var(--r-lg); padding: 1.8rem;
+  box-shadow: var(--shadow);
+}
+.chart-title {
+  font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+  margin-bottom: 0.3rem; color: var(--ink);
+}
+.chart-sub { font-size: 0.78rem; color: var(--gray); margin-bottom: 1.5rem; }
+.chart-wrap { position: relative; height: 220px; }
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem; margin-top: 2rem;
+}
+.stat-pill {
+  background: var(--white); border: 1px solid var(--ice);
+  border-radius: var(--r-lg); padding: 1.2rem 1.5rem;
+  text-align: center; box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+.stat-pill:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.stat-num {
+  font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+  color: var(--steel); line-height: 1;
+}
+.stat-unit { font-size: 0.9rem; font-weight: 400; }
+.stat-lbl { font-size: 0.73rem; color: var(--gray); margin-top: 4px; line-height: 1.3; }
+
+/* ========== BLOG ========== */
+#blog { background: var(--white); }
+.blog-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;
+}
+.blog-card {
+  background: var(--white); border: 1px solid var(--ice);
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: var(--shadow); transition: all 0.3s;
+}
+.blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--mist); }
+.blog-img {
+  height: 180px; background: var(--deep);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.blog-body { padding: 1.5rem; }
+.blog-meta {
+  display: flex; gap: 1rem; margin-bottom: 0.8rem;
+  font-size: 0.73rem; color: var(--gray);
+}
+.blog-cat {
+  background: var(--ice); color: var(--steel);
+  padding: 3px 10px; border-radius: 10px; font-weight: 600;
+}
+.blog-title {
+  font-family: var(--font-head); font-size: 1.05rem; font-weight: 700;
+  line-height: 1.3; margin-bottom: 0.7rem; color: var(--ink);
+}
+.blog-excerpt { font-size: 0.83rem; color: #556070; line-height: 1.7; }
+.blog-readmore {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 1rem; font-size: 0.8rem; font-weight: 700;
+  color: var(--steel); transition: gap 0.2s;
+}
+.blog-readmore:hover { gap: 10px; color: var(--sky); }
+
+/* Blog expanded overlay */
+.blog-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(13,27,42,0.92); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 2rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.blog-overlay.active { opacity: 1; pointer-events: all; }
+.blog-modal {
+  background: var(--white); border-radius: var(--r-lg);
+  max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto;
+  padding: 2.5rem; position: relative;
+  transform: translateY(24px); transition: transform 0.3s;
+}
+.blog-overlay.active .blog-modal { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: var(--ice); border: none; border-radius: 50%;
+  width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--deep); transition: all 0.2s;
+}
+.modal-close:hover { background: var(--light-gray); }
+.modal-title { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2; }
+.modal-body p { font-size: 0.9rem; color: #445060; line-height: 1.8; margin-bottom: 1rem; }
+.modal-body h3 { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: var(--deep); }
+.modal-body ul { margin: 0.5rem 0 1rem 1.2rem; }
+.modal-body ul li { font-size: 0.88rem; color: #445060; margin-bottom: 0.4rem; line-height: 1.6; list-style: disc; }
+
+/* ========== COMMUNITY ========== */
+#community { background: var(--offwhite); }
+.community-layout {
+  display: grid; grid-template-columns: 1fr 360px; gap: 2rem;
+}
+.discussion-list { display: flex; flex-direction: column; gap: 1.2rem; }
+.comment-card {
+  background: var(--white); border: 1px solid var(--ice);
+  border-radius: var(--r-lg); padding: 1.4rem;
+  box-shadow: var(--shadow);
+}
+.comment-header { display: flex; align-items: center; gap: 12px; margin-bottom: 0.8rem; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+  color: var(--white); flex-shrink: 0;
+}
+.comment-author { font-weight: 600; font-size: 0.88rem; }
+.comment-time { font-size: 0.72rem; color: var(--gray); }
+.comment-text { font-size: 0.85rem; color: #445060; line-height: 1.7; }
+.comment-actions { margin-top: 0.8rem; display: flex; gap: 1rem; }
+.com-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 0.75rem; color: var(--gray);
+  display: flex; align-items: center; gap: 4px;
+  transition: color 0.2s; padding: 0;
+  font-family: var(--font-body);
+}
+.com-btn:hover { color: var(--steel); }
+.com-btn.liked { color: var(--rust); }
+.comment-tag {
+  display: inline-block; font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 8px; margin-bottom: 0.5rem;
+  background: var(--ice); color: var(--steel);
+}
+.community-sidebar {
+  display: flex; flex-direction: column; gap: 1.2rem;
+}
+.sidebar-card {
+  background: var(--white); border: 1px solid var(--ice);
+  border-radius: var(--r-lg); padding: 1.4rem; box-shadow: var(--shadow);
+}
+.sidebar-title { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; color: var(--deep); }
+.trending-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--ice);
+  font-size: 0.8rem; color: #445060; line-height: 1.4;
+}
+.trending-item:last-child { border-bottom: none; }
+.trend-num { font-family: var(--font-head); font-weight: 800; color: var(--light-gray); font-size: 1.1rem; flex-shrink: 0; }
+.new-comment-card {
+  background: var(--white); border: 1px solid var(--ice);
+  border-radius: var(--r-lg); padding: 1.4rem; box-shadow: var(--shadow);
+}
+.new-comment-title { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
+.form-group { margin-bottom: 0.8rem; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; background: var(--offwhite); border: 1px solid var(--light-gray);
+  border-radius: var(--r); padding: 10px 14px;
+  font-family: var(--font-body); font-size: 0.85rem; color: var(--ink);
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none; border-color: var(--sky); background: var(--white);
+}
+.form-textarea { min-height: 80px; }
+.btn-submit {
+  width: 100%; padding: 11px; background: var(--steel); color: var(--white);
+  border: none; border-radius: var(--r); font-family: var(--font-head);
+  font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+}
+.btn-submit:hover { background: var(--mid); transform: translateY(-1px); }
+
+@media(max-width:860px) {
+  .community-layout { grid-template-columns: 1fr; }
+}
+
+/* ========== REPORT FORM ========== */
+#report { background: var(--deep); color: var(--white); }
+#report .section-label { color: var(--sky); }
+#report .section-label::before { background: var(--sky); }
+#report .section-title { color: var(--white); }
+#report .section-title span { color: var(--sky); }
+#report .section-desc { color: var(--mist); }
+.report-layout {
+  display: grid; grid-template-columns: 1fr 380px; gap: 3rem; align-items: start;
+}
+.report-form {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(74,159,212,0.2);
+  border-radius: var(--r-lg); padding: 2.5rem;
+}
+.rf-group { margin-bottom: 1.4rem; }
+.rf-label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: var(--mist); margin-bottom: 0.5rem; letter-spacing: 0.3px;
+}
+.rf-input, .rf-select, .rf-textarea {
+  width: 100%; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(74,159,212,0.25); border-radius: var(--r);
+  padding: 12px 16px; color: var(--white);
+  font-family: var(--font-body); font-size: 0.88rem;
+  transition: border-color 0.2s; resize: vertical;
+}
+.rf-input::placeholder, .rf-textarea::placeholder { color: rgba(168,204,232,0.4); }
+.rf-input:focus, .rf-select:focus, .rf-textarea:focus {
+  outline: none; border-color: var(--sky); background: rgba(255,255,255,0.09);
+}
+.rf-select option { background: var(--deep); color: var(--white); }
+.rf-textarea { min-height: 110px; }
+.rf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.rf-error { font-size: 0.73rem; color: #e74c3c; margin-top: 4px; display: none; }
+.rf-error.show { display: block; }
+.rf-submit {
+  width: 100%; padding: 14px; background: var(--sky); color: var(--ink);
+  border: none; border-radius: var(--r); font-family: var(--font-head);
+  font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.rf-submit:hover { background: var(--mist); transform: translateY(-2px); }
+.rf-success {
+  background: rgba(39,174,96,0.15); border: 1px solid rgba(39,174,96,0.3);
+  border-radius: var(--r); padding: 1rem 1.2rem;
+  color: #6fcf97; font-size: 0.85rem; margin-top: 1rem; display: none;
+}
+.rf-success.show { display: block; }
+
+.report-info { display: flex; flex-direction: column; gap: 1.2rem; }
+.report-info-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(74,159,212,0.2);
+  border-radius: var(--r-lg); padding: 1.4rem;
+}
+.ri-title { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; color: var(--sky); margin-bottom: 0.8rem; }
+.ri-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 0.7rem; font-size: 0.82rem; color: var(--mist); line-height: 1.5; }
+.ri-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+.recent-reports { }
+.recent-report-item {
+  display: flex; gap: 12px; padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(74,159,212,0.12);
+  font-size: 0.8rem; color: var(--mist);
+}
+.recent-report-item:last-child { border-bottom: none; }
+.rr-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.rr-text strong { display: block; font-size: 0.82rem; color: var(--white); margin-bottom: 2px; }
+
+@media(max-width:860px) {
+  .report-layout { grid-template-columns: 1fr; }
+  .rf-row { grid-template-columns: 1fr; }
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: #060d14; color: var(--mist);
+  padding: 4rem 0 2rem;
+  border-top: 1px solid rgba(74,159,212,0.1);
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand { }
+.footer-logo {
+  font-family: var(--font-head); font-size: 1.2rem; font-weight: 800;
+  color: var(--white); margin-bottom: 0.8rem;
+}
+.footer-desc { font-size: 0.83rem; line-height: 1.7; color: var(--gray); }
+.footer-col-title { font-family: var(--font-head); font-size: 0.8rem; font-weight: 700; color: var(--white); letter-spacing: 0.5px; margin-bottom: 1rem; text-transform: uppercase; }
+.footer-link { font-size: 0.82rem; color: var(--gray); display: block; margin-bottom: 0.6rem; transition: color 0.2s; cursor: pointer; }
+.footer-link:hover { color: var(--sky); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 2rem; border-top: 1px solid rgba(74,159,212,0.1);
+  font-size: 0.77rem; color: var(--gray); flex-wrap: wrap; gap: 1rem;
+}
+@media(max-width:860px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-brand { grid-column: 1/-1; }
+}
+
+/* ========== PROGRESS BAR ON SCROLL ========== */
+#progress-bar {
+  position: fixed; top: 64px; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--sky), var(--steel));
+  z-index: 999; width: 0%; transition: width 0.1s;
+}
+
+/* ========== BACK TO TOP ========== */
+#back-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--steel); color: var(--white); font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 4px 16px rgba(46,109,164,0.5);
+  opacity: 0; transition: all 0.3s; z-index: 500; border: none;
+}
+#back-top.show { opacity: 1; }
+#back-top:hover { background: var(--sky); transform: translateY(-4px); }
+
+/* ========== ANIMATIONS ========== */
+.animate-in {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.animate-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ======== PROGRESS BAR ======== -->
+<div id="progress-bar"></div>
+
+<!-- ======== NAVBAR ======== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span>🏙</span> Atyrau Infrastructure Watch
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#roads">Roads</a></li>
+      <li><a href="#water">Water</a></li>
+      <li><a href="#environment">Environment</a></li>
+      <li><a href="#map-section">Map</a></li>
+      <li><a href="#analytics">Data</a></li>
+      <li><a href="#blog">Articles</a></li>
+      <li><a href="#report" class="nav-cta">Report Issue</a></li>
+    </ul>
+    <button class="nav-mobile-btn" id="mobile-btn">☰</button>
+  </div>
+</nav>
+
+<!-- ======== HERO ======== -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">📍 Atyrau Oblast, Kazakhstan</div>
+      <h1 class="hero-title">
+        Infrastructure<br>Under <em>Pressure</em>
+      </h1>
+      <p class="hero-sub">
+        A comprehensive platform documenting roads, water supply, environmental contamination, and urban development challenges facing Atyrau — the oil capital of Kazakhstan — and the people who call it home.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">320K+</div>
+          <div class="hero-stat-label">City Population</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">68%</div>
+          <div class="hero-stat-label">Roads Need Repair</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4x</div>
+          <div class="hero-stat-label">WHO Pollution Limit</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#overview" class="btn btn-primary">Explore Problems ↓</a>
+        <a href="#report" class="btn btn-outline">📋 Report an Issue</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-grid">
+        <div class="hero-card">
+          <div class="hero-card-icon">🛣</div>
+          <div class="hero-card-title">Road Network Crisis</div>
+          <div class="hero-card-text">Over 70% of Atyrau's road surface shows severe pothole damage, subsidence, and failed drainage. The spring thaw destroys freshly patched sections annually.</div>
+          <span class="severity-badge sev-critical">Critical</span>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">💧</div>
+          <div class="hero-card-title">Water Pipe Age</div>
+          <div class="hero-card-text">Water mains installed in the Soviet era (40–60 years old) leak up to 35% of treated water before reaching homes.</div>
+          <span class="severity-badge sev-high">High</span>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🏭</div>
+          <div class="hero-card-title">Oil Contamination</div>
+          <div class="hero-card-text">Decades of oil extraction have left hydrocarbon contamination in soils and groundwater across the Caspian coastal zone.</div>
+          <span class="severity-badge sev-critical">Critical</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== QUICK NAV ======== -->
+<div id="quicknav">
+  <div class="container">
+    <div class="quicknav-grid">
+      <a href="#roads" class="quicknav-item"><span>🛣</span> Roads & Transport</a>
+      <a href="#water" class="quicknav-item"><span>💧</span> Water & Sanitation</a>
+      <a href="#environment" class="quicknav-item"><span>🌿</span> Environment</a>
+      <a href="#urban" class="quicknav-item"><span>🏗</span> Urban Development</a>
+      <a href="#map-section" class="quicknav-item"><span>🗺</span> Problem Map</a>
+      <a href="#analytics" class="quicknav-item"><span>📊</span> Data & Charts</a>
+      <a href="#blog" class="quicknav-item"><span>📰</span> Articles</a>
+      <a href="#community" class="quicknav-item"><span>💬</span> Community</a>
+    </div>
+  </div>
+</div>
+
+<!-- ======== OVERVIEW ======== -->
+<section id="overview">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Infrastructure Overview</div>
+      <h2 class="section-title">Four <span>Critical Systems</span> Under Strain</h2>
+      <p class="section-desc">Atyrau sits atop one of the world's largest oil reserves, yet basic urban infrastructure — roads, pipes, clean air, and housing — lags far behind the region's economic output. Here's the scale of the challenge.</p>
+    </div>
+    <div class="overview-grid">
+      <div class="overview-card c-roads animate-in">
+        <div class="ov-icon">🛣</div>
+        <div class="ov-title">Roads & Transportation</div>
+        <div class="ov-text">The city's road network faces chronic deterioration driven by extreme seasonal temperature swings, heavy oil-industry truck traffic, and inadequate drainage systems. Many arterial roads have not been fully reconstructed since Soviet-era construction.</div>
+        <div class="ov-stat">68% <span style="font-size:1rem;font-weight:400">of roads</span></div>
+        <div class="ov-stat-label">require significant repair or full reconstruction</div>
+      </div>
+      <div class="overview-card c-water animate-in">
+        <div class="ov-icon">💧</div>
+        <div class="ov-title">Water & Sanitation</div>
+        <div class="ov-text">The water supply network, built largely in the 1960s–1980s, suffers from aging cast-iron pipes, corrosion, and high leakage rates. Combined with a growing population, this creates supply shortages and contamination risks.</div>
+        <div class="ov-stat">35% <span style="font-size:1rem;font-weight:400">water lost</span></div>
+        <div class="ov-stat-label">to pipeline leaks before reaching consumers</div>
+      </div>
+      <div class="overview-card c-env animate-in">
+        <div class="ov-icon">🌿</div>
+        <div class="ov-title">Environmental Pollution</div>
+        <div class="ov-text">Oil extraction and refining operations have contaminated soils, groundwater, and air across the Atyrau region. Caspian Sea shoreline damage and hydrogen sulfide emissions from oilfields pose serious long-term health risks.</div>
+        <div class="ov-stat">4× <span style="font-size:1rem;font-weight:400">WHO limit</span></div>
+        <div class="ov-stat-label">peak H₂S air concentrations recorded in 2023</div>
+      </div>
+      <div class="overview-card c-urban animate-in">
+        <div class="ov-icon">🏗</div>
+        <div class="ov-title">Housing & Urban Dev.</div>
+        <div class="ov-text">Rapid population growth driven by the oil sector has outpaced housing and urban planning. Informal settlements lack proper utilities, while the city center suffers from aging Soviet-era apartment blocks requiring urgent renovation.</div>
+        <div class="ov-stat">22,000+ <span style="font-size:0.9rem;font-weight:400">units</span></div>
+        <div class="ov-stat-label">on social housing waiting lists</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== ROADS ======== -->
+<section id="roads" class="problem-section">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Problem Category 01</div>
+      <h2 class="section-title">Roads & <span>Transportation</span></h2>
+    </div>
+    <div class="prob-grid">
+      <div class="animate-in">
+        <p style="color:#445060;line-height:1.8;margin-bottom:1.2rem">Atyrau's road network suffers from a perfect storm of problems: extreme temperature variation (–30°C in winter to +45°C in summer) causes asphalt to crack and heave every season. Heavy equipment servicing the Tengizchevroil and Kashagan oilfields — some of the heaviest truck loads in Kazakhstan — accelerates pavement degradation on routes not designed for industrial loads.</p>
+        <p style="color:#445060;line-height:1.8;margin-bottom:1.2rem">Drainage systems are clogged, undersized, or absent on many secondary roads, causing pooling water that undermines road bases. The Ural River's spring flooding periodically inundates low-lying road sections, requiring emergency repairs that only last until the next cycle. Reactive patching — filling potholes with cold-mix asphalt — is the dominant maintenance strategy, which fails within months.</p>
+        <div class="prob-facts">
+          <div class="prob-facts-title">📊 KEY METRICS — Roads</div>
+          <div class="fact-row">
+            <span class="fact-label">Roads needing repair</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:68%;background:var(--rust)"></div></div>
+            <span class="fact-value" style="color:var(--rust)">68%</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Daily commute delay (avg)</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:55%"></div></div>
+            <span class="fact-value">+34 min</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Intersections without signals</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:43%;background:var(--amber)"></div></div>
+            <span class="fact-value" style="color:var(--amber)">43%</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Roads flooded annually</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:30%;background:var(--sky)"></div></div>
+            <span class="fact-value" style="color:var(--sky)">~30%</span>
+          </div>
+        </div>
+      </div>
+      <div class="animate-in">
+        <div class="prob-illustration illus-roads">
+          <svg width="100%" height="100%" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sky gradient -->
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a3355"/>
+                <stop offset="100%" stop-color="#0d1b2a"/>
+              </linearGradient>
+              <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a1a1a"/>
+                <stop offset="100%" stop-color="#2a2a2a"/>
+              </linearGradient>
+            </defs>
+            <rect width="500" height="380" fill="url(#skyGrad)"/>
+            <!-- Ground -->
+            <rect x="0" y="240" width="500" height="140" fill="#111a22"/>
+            <!-- Road -->
+            <polygon points="100,240 400,240 460,380 40,380" fill="url(#roadGrad)"/>
+            <!-- Road lines (perspective) -->
+            <line x1="250" y1="240" x2="250" y2="380" stroke="#f0c040" stroke-width="2" stroke-dasharray="12,14" opacity="0.7"/>
+            <!-- Potholes -->
+            <ellipse cx="170" cy="300" rx="22" ry="12" fill="#0a1015" stroke="#333" stroke-width="1"/>
+            <ellipse cx="170" cy="300" rx="18" ry="9" fill="#050a0f"/>
+            <ellipse cx="310" cy="350" rx="28" ry="14" fill="#0a1015" stroke="#333" stroke-width="1"/>
+            <ellipse cx="310" cy="350" rx="22" ry="10" fill="#050a0f"/>
+            <ellipse cx="200" cy="270" rx="14" ry="7" fill="#0a1015"/>
+            <!-- Crack lines on road -->
+            <path d="M 140 260 Q 160 255 175 262 L 180 275" stroke="#666" stroke-width="1.5" fill="none"/>
+            <path d="M 320 290 L 340 280 L 360 285" stroke="#555" stroke-width="1.5" fill="none"/>
+            <!-- Buildings on left -->
+            <rect x="20" y="150" width="60" height="90" fill="#152030" stroke="#1e3a55" stroke-width="1"/>
+            <rect x="30" y="160" width="10" height="12" fill="#4a9fd4" opacity="0.4"/>
+            <rect x="50" y="160" width="10" height="12" fill="#4a9fd4" opacity="0.3"/>
+            <rect x="30" y="180" width="10" height="12" fill="#4a9fd4" opacity="0.5"/>
+            <rect x="50" y="180" width="10" height="12" fill="#1a3a55" opacity="0.8"/>
+            <rect x="30" y="200" width="10" height="12" fill="#4a9fd4" opacity="0.4"/>
+            <!-- Buildings on right -->
+            <rect x="420" y="130" width="70" height="110" fill="#152030" stroke="#1e3a55" stroke-width="1"/>
+            <rect x="430" y="145" width="10" height="12" fill="#4a9fd4" opacity="0.4"/>
+            <rect x="450" y="145" width="10" height="12" fill="#4a9fd4" opacity="0.6"/>
+            <rect x="470" y="145" width="10" height="12" fill="#1a3a55"/>
+            <rect x="430" y="165" width="10" height="12" fill="#4a9fd4" opacity="0.3"/>
+            <rect x="450" y="165" width="10" height="12" fill="#4a9fd4" opacity="0.5"/>
+            <!-- Warning sign -->
+            <polygon points="220,220 240,190 260,220" fill="#e67e22" stroke="#c0392b" stroke-width="2"/>
+            <text x="240" y="213" text-anchor="middle" fill="white" font-size="14" font-weight="bold">!</text>
+            <!-- Orange cones -->
+            <polygon points="150,240 158,240 154,225" fill="#e67e22"/>
+            <rect x="146" y="238" width="16" height="3" fill="#fff" opacity="0.5"/>
+            <polygon points="350,240 358,240 354,225" fill="#e67e22"/>
+            <rect x="346" y="238" width="16" height="3" fill="#fff" opacity="0.5"/>
+            <!-- Stars / dim sky -->
+            <circle cx="60" cy="30" r="1.5" fill="white" opacity="0.5"/>
+            <circle cx="150" cy="50" r="1" fill="white" opacity="0.4"/>
+            <circle cx="290" cy="20" r="1.5" fill="white" opacity="0.5"/>
+            <circle cx="400" cy="60" r="1" fill="white" opacity="0.3"/>
+            <circle cx="450" cy="30" r="2" fill="white" opacity="0.4"/>
+            <!-- Label -->
+            <rect x="10" y="360" width="180" height="16" rx="3" fill="rgba(192,57,43,0.3)"/>
+            <text x="100" y="372" text-anchor="middle" fill="#e74c3c" font-size="10" font-family="sans-serif" font-weight="bold">⚠ SEVERE ROAD DETERIORATION</text>
+          </svg>
+        </div>
+        <div class="prob-examples">
+          <div class="example-item">
+            <div class="ex-icon">🚧</div>
+            <div>
+              <div class="ex-title">Satpaev Street Subsidence</div>
+              <div class="ex-text">One of Atyrau's main arteries has experienced repeated pavement subsidence due to poorly compacted fill material placed over old irrigation channels. Multiple full reconstructions have not solved the underlying drainage issue.</div>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="ex-icon">🌊</div>
+            <div>
+              <div class="ex-title">Annual Spring Flood Damage</div>
+              <div class="ex-text">The Ural River floodplain covers portions of the left bank district. Every April–May, low-lying roads in the Zhilgorodok and Privokzalniy districts flood, destroying pavement that was repaired the previous year.</div>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="ex-icon">🚛</div>
+            <div>
+              <div class="ex-title">Oilfield Truck Routes</div>
+              <div class="ex-text">The N-113 highway connecting Atyrau to Tengiz carries overloaded industrial convoys daily. Axle loads far exceeding design limits have destroyed pavement on a 140 km stretch, with repair costs running into billions of tenge annually.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== WATER ======== -->
+<section id="water" class="problem-section">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Problem Category 02</div>
+      <h2 class="section-title">Water Supply & <span>Sanitation</span></h2>
+    </div>
+    <div class="prob-grid reverse">
+      <div class="animate-in">
+        <div class="prob-illustration illus-water">
+          <svg width="100%" height="100%" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="waterBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0d2a45"/>
+                <stop offset="100%" stop-color="#061520"/>
+              </linearGradient>
+            </defs>
+            <rect width="500" height="380" fill="url(#waterBg)"/>
+            <!-- Pipes horizontal -->
+            <rect x="50" y="120" width="400" height="18" rx="9" fill="#1a3a5c" stroke="#2e6da4" stroke-width="1.5"/>
+            <rect x="50" y="200" width="400" height="18" rx="9" fill="#1a3a5c" stroke="#2e6da4" stroke-width="1.5"/>
+            <rect x="50" y="280" width="400" height="18" rx="9" fill="#0a2030" stroke="#1e4060" stroke-width="1" opacity="0.7"/>
+            <!-- Pipe joints -->
+            <circle cx="180" cy="129" r="14" fill="#1e4060" stroke="#2e6da4" stroke-width="2"/>
+            <circle cx="320" cy="129" r="14" fill="#1e4060" stroke="#2e6da4" stroke-width="2"/>
+            <circle cx="250" cy="209" r="14" fill="#1e4060" stroke="#2e6da4" stroke-width="2"/>
+            <!-- Leak 1 -->
+            <ellipse cx="180" cy="148" rx="8" ry="4" fill="#4a9fd4" opacity="0.6"/>
+            <path d="M 176 148 Q 178 165 174 185" stroke="#4a9fd4" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <path d="M 184 150 Q 186 168 190 188" stroke="#4a9fd4" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <!-- Drip drops -->
+            <ellipse cx="174" cy="192" rx="4" ry="6" fill="#4a9fd4" opacity="0.7"/>
+            <ellipse cx="190" cy="196" rx="3" ry="5" fill="#4a9fd4" opacity="0.5"/>
+            <!-- Leak 2 -->
+            <ellipse cx="250" cy="225" rx="10" ry="4" fill="#4a9fd4" opacity="0.5"/>
+            <path d="M 245 227 Q 248 250 244 270" stroke="#4a9fd4" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <!-- Corrosion spots -->
+            <circle cx="320" cy="129" r="7" fill="#8b4513" opacity="0.6"/>
+            <circle cx="320" cy="126" r="5" fill="#a0522d" opacity="0.5"/>
+            <circle cx="380" cy="200" r="10" fill="#8b4513" opacity="0.4"/>
+            <!-- Old pipe texture -->
+            <rect x="80" y="118" width="30" height="22" rx="2" fill="#2a1510" opacity="0.6"/>
+            <rect x="130" y="118" width="20" height="22" rx="2" fill="#2a1510" opacity="0.4"/>
+            <!-- Water pool at bottom -->
+            <ellipse cx="250" cy="350" rx="160" ry="18" fill="#0a3a5c" opacity="0.8"/>
+            <ellipse cx="250" cy="347" rx="140" ry="12" fill="#1a6090" opacity="0.3"/>
+            <!-- Gauge/meter -->
+            <rect x="410" y="100" width="60" height="80" rx="6" fill="#0a1a2a" stroke="#2e6da4" stroke-width="1.5"/>
+            <circle cx="440" cy="135" r="22" fill="#0d2a45" stroke="#4a9fd4" stroke-width="1.5"/>
+            <path d="M 440 135 L 440 118" stroke="#e74c3c" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 440 135 L 452 142" stroke="#4a9fd4" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            <text x="440" y="168" text-anchor="middle" fill="#4a9fd4" font-size="8" font-family="sans-serif">PRESSURE</text>
+            <!-- Warning label -->
+            <rect x="30" y="358" width="200" height="16" rx="3" fill="rgba(74,159,212,0.2)"/>
+            <text x="130" y="370" text-anchor="middle" fill="#4a9fd4" font-size="10" font-family="sans-serif" font-weight="bold">⚠ AGING PIPE NETWORK — LEAKAGE 35%</text>
+          </svg>
+        </div>
+      </div>
+      <div class="animate-in">
+        <p style="color:#445060;line-height:1.8;margin-bottom:1.2rem">Water infrastructure in Atyrau faces an existential challenge: the majority of water supply mains were constructed between 1960 and 1985, placing them at 40–65 years of age — well beyond typical service lifespans of 25–30 years for cast-iron pipes in saline soil environments. Atyrau's proximity to the Caspian coast means soils are particularly corrosive, accelerating internal and external pipe decay.</p>
+        <p style="color:#445060;line-height:1.8;margin-bottom:1.2rem">The city draws its drinking water primarily from the Ural River, processed through water treatment plants that also require modernization. Seasonal turbidity spikes during spring flooding stress treatment capacity, and equipment breakdowns cause intermittent supply outages across entire districts. Wastewater infrastructure is equally stressed, with several pumping stations operating beyond design capacity.</p>
+        <div class="prob-facts">
+          <div class="prob-facts-title">📊 KEY METRICS — Water</div>
+          <div class="fact-row">
+            <span class="fact-label">Pipeline water loss</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:35%;background:var(--sky)"></div></div>
+            <span class="fact-value" style="color:var(--sky)">35%</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Pipes >40 years old</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:62%;background:var(--rust)"></div></div>
+            <span class="fact-value" style="color:var(--rust)">62%</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Households w/ safe water access</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:78%;background:var(--olive)"></div></div>
+            <span class="fact-value" style="color:var(--olive)">78%</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Annual pipe break incidents</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:45%;background:var(--amber)"></div></div>
+            <span class="fact-value" style="color:var(--amber)">480+</span>
+          </div>
+        </div>
+        <div class="prob-examples" style="margin-top:1.2rem">
+          <div class="example-item">
+            <div class="ex-icon">🚰</div>
+            <div>
+              <div class="ex-title">Left-Bank Distribution Crisis</div>
+              <div class="ex-text">The Zhilgorodok residential district experiences pressure drops to near-zero in summer peak hours due to undersized distribution mains that were designed for 1980s population levels. Residents on upper floors go without water daily.</div>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="ex-icon">⚗️</div>
+            <div>
+              <div class="ex-title">Groundwater Salinity & Contamination</div>
+              <div class="ex-text">Shallow groundwater in peri-urban areas shows elevated chloride levels (up to 1,400 mg/L vs. 250 mg/L standard) and hydrocarbon traces from nearby industrial zones, rendering private wells unsafe for drinking.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== ENVIRONMENT ======== -->
+<section id="environment" class="problem-section">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Problem Category 03</div>
+      <h2 class="section-title">Environmental <span>Pollution</span></h2>
+    </div>
+    <div class="prob-grid">
+      <div class="animate-in">
+        <p style="color:#445060;line-height:1.8;margin-bottom:1.2rem">Atyrau sits at the epicenter of Kazakhstan's oil industry. The Tengizchevroil (TCO) operation at Tengiz — one of the world's largest oilfields — and the troubled Kashagan project in the Northern Caspian have brought enormous wealth, but also significant environmental burdens to the region's air, soil, and water systems.</p>
+        <p style="color:#445060;line-height:1.8;margin-bottom:1.2rem">Hydrogen sulfide (H₂S) — a toxic gas present in Tengiz and Kashagan crude oil in high concentrations — has caused repeated emergency situations. Gas flaring at production sites and sulfur stockpiles at TCO cover hundreds of hectares. The Caspian Sea shoreline shows visible hydrocarbon sheens and dead zones around historical spill sites. Local fishing communities report dramatic declines in sturgeon and other species.</p>
+        <div class="prob-facts">
+          <div class="prob-facts-title">📊 KEY METRICS — Environment</div>
+          <div class="fact-row">
+            <span class="fact-label">Air quality index (max recorded)</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:85%;background:var(--rust)"></div></div>
+            <span class="fact-value" style="color:var(--rust)">Hazardous</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Contaminated land area</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:60%;background:var(--amber)"></div></div>
+            <span class="fact-value" style="color:var(--amber)">~8,400 ha</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Caspian sturgeon decline (30 yr)</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:90%;background:var(--rust)"></div></div>
+            <span class="fact-value" style="color:var(--rust)">–90%</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Active gas flares in region</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:40%;background:var(--amber)"></div></div>
+            <span class="fact-value" style="color:var(--amber)">24+</span>
+          </div>
+        </div>
+      </div>
+      <div class="animate-in">
+        <div class="prob-illustration illus-env">
+          <svg width="100%" height="100%" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="envBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a2a10"/>
+                <stop offset="100%" stop-color="#080f05"/>
+              </linearGradient>
+              <radialGradient id="flare1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff8800" stop-opacity="0.9"/>
+                <stop offset="60%" stop-color="#ff4400" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+              <radialGradient id="smoke" cx="50%" cy="100%" r="50%">
+                <stop offset="0%" stop-color="#404040" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+            </defs>
+            <rect width="500" height="380" fill="url(#envBg)"/>
+            <!-- Ground -->
+            <rect x="0" y="280" width="500" height="100" fill="#0d1a08"/>
+            <!-- Oil contamination in soil -->
+            <ellipse cx="120" cy="310" rx="80" ry="25" fill="#1a0f00" opacity="0.9"/>
+            <ellipse cx="120" cy="308" rx="60" ry="18" fill="#0a0800" opacity="0.8"/>
+            <ellipse cx="380" cy="320" rx="90" ry="22" fill="#1a0f00" opacity="0.8"/>
+            <!-- Oilfield structures -->
+            <!-- Derrick left -->
+            <polygon points="80,280 100,280 90,180" fill="none" stroke="#5a4030" stroke-width="2"/>
+            <line x1="80" y1="280" x2="100" y2="180" stroke="#5a4030" stroke-width="1.5"/>
+            <line x1="100" y1="280" x2="80" y2="180" stroke="#5a4030" stroke-width="1.5"/>
+            <line x1="82" y1="255" x2="98" y2="255" stroke="#5a4030" stroke-width="1.5"/>
+            <line x1="84" y1="230" x2="96" y2="230" stroke="#5a4030" stroke-width="1.5"/>
+            <line x1="86" y1="205" x2="94" y2="205" stroke="#5a4030" stroke-width="1.5"/>
+            <!-- Flare stack -->
+            <rect x="290" y="200" width="8" height="80" fill="#3a3a3a"/>
+            <ellipse cx="294" cy="198" rx="18" ry="10" fill="url(#flare1)"/>
+            <ellipse cx="294" cy="195" rx="12" ry="7" fill="#ff6600" opacity="0.8"/>
+            <ellipse cx="294" cy="192" rx="7" ry="5" fill="#ffaa00" opacity="0.9"/>
+            <!-- Smoke plumes -->
+            <ellipse cx="294" cy="175" rx="20" ry="14" fill="#404040" opacity="0.5"/>
+            <ellipse cx="300" cy="155" rx="25" ry="16" fill="#404040" opacity="0.4"/>
+            <ellipse cx="310" cy="135" rx="30" ry="18" fill="#333" opacity="0.3"/>
+            <ellipse cx="330" cy="110" rx="40" ry="22" fill="#2a2a2a" opacity="0.25"/>
+            <!-- Industrial tanks -->
+            <ellipse cx="380" cy="270" rx="40" ry="10" fill="#2a1a08"/>
+            <rect x="340" y="200" width="80" height="70" fill="#1a1008" stroke="#3a2808" stroke-width="1.5"/>
+            <ellipse cx="380" cy="200" rx="40" ry="10" fill="#2a1a08" stroke="#3a2808" stroke-width="1.5"/>
+            <text x="380" y="240" text-anchor="middle" fill="#5a3a18" font-size="9" font-family="sans-serif">OIL</text>
+            <!-- Caspian shoreline -->
+            <path d="M 0 330 Q 80 320 160 328 Q 240 336 320 325 Q 400 314 500 320 L 500 380 L 0 380 Z" fill="#0a1a10" opacity="0.6"/>
+            <path d="M 0 338 Q 100 330 200 335 Q 350 342 500 330" stroke="#1a4a20" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <!-- Oil sheen on water -->
+            <ellipse cx="200" cy="350" rx="80" ry="10" fill="#1a3a00" opacity="0.5"/>
+            <ellipse cx="200" cy="349" rx="60" ry="7" fill="#2a5000" opacity="0.4"/>
+            <!-- H2S warning -->
+            <rect x="150" y="248" width="70" height="26" rx="4" fill="#8b0000" opacity="0.8"/>
+            <text x="185" y="260" text-anchor="middle" fill="#ffaaaa" font-size="9" font-family="sans-serif" font-weight="bold">H₂S WARNING</text>
+            <text x="185" y="270" text-anchor="middle" fill="#ff8888" font-size="8" font-family="sans-serif">TOXIC GAS</text>
+            <!-- Label -->
+            <rect x="10" y="360" width="220" height="16" rx="3" fill="rgba(192,57,43,0.3)"/>
+            <text x="120" y="372" text-anchor="middle" fill="#e74c3c" font-size="10" font-family="sans-serif" font-weight="bold">⚠ OIL CONTAMINATION ZONE</text>
+          </svg>
+        </div>
+        <div class="prob-examples" style="margin-top:1rem">
+          <div class="example-item">
+            <div class="ex-icon">☁️</div>
+            <div>
+              <div class="ex-title">2013 Kashagan H₂S Leak</div>
+              <div class="ex-text">Shortly after production started, hydrogen sulfide leaks from pipeline cracks at Kashagan forced evacuation procedures and emergency shutdowns, with local residents reporting headaches, nausea, and eye irritation during peak wind events.</div>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="ex-icon">🐟</div>
+            <div>
+              <div class="ex-title">Caspian Sea Biodiversity Loss</div>
+              <div class="ex-text">The combined effects of oil exploration, hydrocarbon runoff, and climate change have reduced Caspian sturgeon populations by over 90% from 1970s levels. The beluga sturgeon — once abundant — is now critically endangered.</div>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="ex-icon">🟡</div>
+            <div>
+              <div class="ex-title">TCO Sulfur Stockpiles</div>
+              <div class="ex-text">Tengizchevroil accumulated over 6 million tonnes of elemental sulfur in open-air stockpiles near Tengiz, visible from satellite. Wind dispersal of sulfur dust creates respiratory hazards in downwind communities.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== URBAN ======== -->
+<section id="urban" class="problem-section">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Problem Category 04</div>
+      <h2 class="section-title">Housing & <span>Urban Development</span></h2>
+    </div>
+    <div class="prob-grid reverse">
+      <div class="animate-in">
+        <div class="prob-illustration illus-urban">
+          <svg width="100%" height="100%" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="urbanBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a1505"/>
+                <stop offset="100%" stop-color="#0d0f0a"/>
+              </linearGradient>
+            </defs>
+            <rect width="500" height="380" fill="url(#urbanBg)"/>
+            <!-- Ground -->
+            <rect x="0" y="300" width="500" height="80" fill="#0a0c05"/>
+            <!-- Dilapidated Soviet block center -->
+            <rect x="140" y="130" width="220" height="170" fill="#1e1a10" stroke="#3a3020" stroke-width="2"/>
+            <!-- Windows - some lit, some dark, some broken -->
+            <rect x="155" y="145" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.5"/>
+            <rect x="185" y="145" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.3"/>
+            <rect x="215" y="145" width="22" height="16" rx="1" fill="#1a1510" opacity="0.8"/><!-- dark/broken -->
+            <rect x="245" y="145" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.6"/>
+            <rect x="275" y="145" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.2"/>
+            <rect x="305" y="145" width="22" height="16" rx="1" fill="#c8a040" opacity="0.4"/>
+            <!-- Crack on facade -->
+            <path d="M 215 130 L 218 160 L 213 190 L 217 220" stroke="#0a0800" stroke-width="3" fill="none"/>
+            <path d="M 215 130 L 218 160 L 213 190 L 217 220" stroke="#5a4a20" stroke-width="1.5" fill="none"/>
+            <!-- Row 2 windows -->
+            <rect x="155" y="175" width="22" height="16" rx="1" fill="#c8a040" opacity="0.5"/>
+            <rect x="185" y="175" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.4"/>
+            <rect x="215" y="175" width="22" height="16" rx="1" fill="#1a1510"/>
+            <rect x="245" y="175" width="22" height="16" rx="1" fill="#c8a040" opacity="0.3"/>
+            <rect x="275" y="175" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.5"/>
+            <rect x="305" y="175" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.3"/>
+            <!-- Row 3 -->
+            <rect x="155" y="205" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.3"/>
+            <rect x="185" y="205" width="22" height="16" rx="1" fill="#1a1510"/>
+            <rect x="215" y="205" width="22" height="16" rx="1" fill="#1a1510"/>
+            <rect x="245" y="205" width="22" height="16" rx="1" fill="#c8a040" opacity="0.6"/>
+            <rect x="275" y="205" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.4"/>
+            <rect x="305" y="205" width="22" height="16" rx="1" fill="#1a1510"/>
+            <!-- Row 4 -->
+            <rect x="155" y="235" width="22" height="16" rx="1" fill="#c8a040" opacity="0.3"/>
+            <rect x="185" y="235" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.5"/>
+            <rect x="245" y="235" width="22" height="16" rx="1" fill="#4a9fd4" opacity="0.2"/>
+            <rect x="275" y="235" width="22" height="16" rx="1" fill="#1a1510"/>
+            <rect x="305" y="235" width="22" height="16" rx="1" fill="#c8a040" opacity="0.4"/>
+            <!-- Balconies with stuff -->
+            <rect x="155" y="258" width="22" height="12" fill="#2a2010" stroke="#4a3a18" stroke-width="1"/>
+            <rect x="245" y="258" width="22" height="12" fill="#2a2010" stroke="#4a3a18" stroke-width="1"/>
+            <rect x="305" y="258" width="22" height="12" fill="#2a2010" stroke="#4a3a18" stroke-width="1"/>
+            <!-- Entrance door -->
+            <rect x="218" y="260" width="64" height="40" fill="#150f05" stroke="#3a2a10" stroke-width="1.5" rx="2"/>
+            <!-- Informal shanties to the sides -->
+            <polygon points="30,300 100,300 100,220 65,180 30,220" fill="#1a1008" stroke="#2a1a08" stroke-width="1.5"/>
+            <rect x="40" y="240" width="16" height="12" fill="#c8a040" opacity="0.3"/>
+            <rect x="70" y="250" width="14" height="12" fill="#1a1510"/>
+            <polygon points="400,300 470,300 470,230 435,195 400,230" fill="#1a1008" stroke="#2a1a08" stroke-width="1.5"/>
+            <rect x="415" y="250" width="15" height="12" fill="#4a9fd4" opacity="0.2"/>
+            <!-- Construction crane (new development attempt) -->
+            <rect x="440" y="100" width="8" height="200" fill="#2a2a2a"/>
+            <rect x="420" y="100" width="60" height="6" fill="#2a2a2a"/>
+            <line x1="448" y1="100" x2="420" y2="130" stroke="#4a4a4a" stroke-width="1.5"/>
+            <line x1="448" y1="100" x2="480" y2="125" stroke="#4a4a4a" stroke-width="1.5"/>
+            <!-- Hanging cable -->
+            <path d="M 445 106 Q 445 160 455 190" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="4,4" fill="none"/>
+            <!-- Dirt/mud ground -->
+            <path d="M 0 305 Q 50 295 100 302 Q 200 310 300 298 Q 400 286 500 295" stroke="#2a2010" stroke-width="2" fill="none" opacity="0.7"/>
+            <!-- Label -->
+            <rect x="100" y="360" width="220" height="16" rx="3" fill="rgba(230,126,34,0.25)"/>
+            <text x="210" y="372" text-anchor="middle" fill="#e67e22" font-size="10" font-family="sans-serif" font-weight="bold">⚠ AGING HOUSING STOCK</text>
+          </svg>
+        </div>
+      </div>
+      <div class="animate-in">
+        <p style="color:#445060;line-height:1.8;margin-bottom:1.2rem">Atyrau's housing market is bifurcated: luxurious new developments serve oil-industry expatriates and local elites, while the majority of residents contend with aging Soviet-era khrushchyovki (5-storey panel apartment blocks) and newer but poorly constructed multi-family buildings that began deteriorating within years of completion.</p>
+        <p style="color:#445060;line-height:1.8;margin-bottom:1.2rem">Rapid migration from rural Kazakhstan, driven by oil-industry employment, created peripheral informal settlements that lack paved roads, gas supply, and reliable electricity. City planners have struggled to extend municipal services to these areas while simultaneously managing the renovation backlog in established neighborhoods. The social housing queue has grown to over 22,000 families.</p>
+        <div class="prob-facts">
+          <div class="prob-facts-title">📊 KEY METRICS — Urban</div>
+          <div class="fact-row">
+            <span class="fact-label">Housing waiting list</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:70%;background:var(--amber)"></div></div>
+            <span class="fact-value" style="color:var(--amber)">22,000+</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Soviet-era buildings needing reno.</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:55%;background:var(--rust)"></div></div>
+            <span class="fact-value" style="color:var(--rust)">55%</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Informal settlements w/o gas</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:40%;background:var(--amber)"></div></div>
+            <span class="fact-value" style="color:var(--amber)">~40%</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Parks & green space per capita</span>
+            <div class="fact-bar-wrap"><div class="fact-bar" style="width:22%;background:var(--olive)"></div></div>
+            <span class="fact-value" style="color:var(--olive)">4.2 m²</span>
+          </div>
+        </div>
+        <div class="prob-examples" style="margin-top:1.2rem">
+          <div class="example-item">
+            <div class="ex-icon">🏚</div>
+            <div>
+              <div class="ex-title">Khrushchyovka Renovation Backlog</div>
+              <div class="ex-text">Hundreds of 1960s–1970s panel apartment blocks across Atyrau show facade spalling, failing roof structures, and obsolete heating systems burning coal or old gas boilers. Renovation programs funded by the local budget are years behind schedule.</div>
+            </div>
+          </div>
+          <div class="example-item">
+            <div class="ex-icon">🏘</div>
+            <div>
+              <div class="ex-title">Peripheral Settlement Utility Gaps</div>
+              <div class="ex-text">Districts like Balykshi and the southern outskirts have absorbed tens of thousands of rural migrants. Many homes were built without permits and lack connections to central heating, gas, or the sewer network, creating public health risks.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== MAP SECTION ======== -->
+<section id="map-section">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Interactive Map</div>
+      <h2 class="section-title">Problem <span>Areas</span> of Atyrau</h2>
+      <p class="section-desc">Explore key infrastructure problem sites across Atyrau. Click any pin to learn more about the issue at that location.</p>
+    </div>
+    <div class="map-wrap animate-in">
+      <div class="map-container">
+        <div id="atyrau-map">
+          <!-- SVG Map of Atyrau (schematic) -->
+          <svg id="map-svg" width="100%" height="100%" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" style="cursor:default">
+            <defs>
+              <linearGradient id="mapBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0d1e33"/>
+                <stop offset="100%" stop-color="#0a1525"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect width="800" height="480" fill="url(#mapBg)"/>
+            <!-- Grid lines -->
+            <g opacity="0.04" stroke="#4a9fd4" stroke-width="1">
+              <line x1="0" y1="60" x2="800" y2="60"/>
+              <line x1="0" y1="120" x2="800" y2="120"/>
+              <line x1="0" y1="180" x2="800" y2="180"/>
+              <line x1="0" y1="240" x2="800" y2="240"/>
+              <line x1="0" y1="300" x2="800" y2="300"/>
+              <line x1="0" y1="360" x2="800" y2="360"/>
+              <line x1="0" y1="420" x2="800" y2="420"/>
+              <line x1="80" y1="0" x2="80" y2="480"/>
+              <line x1="160" y1="0" x2="160" y2="480"/>
+              <line x1="240" y1="0" x2="240" y2="480"/>
+              <line x1="320" y1="0" x2="320" y2="480"/>
+              <line x1="400" y1="0" x2="400" y2="480"/>
+              <line x1="480" y1="0" x2="480" y2="480"/>
+              <line x1="560" y1="0" x2="560" y2="480"/>
+              <line x1="640" y1="0" x2="640" y2="480"/>
+              <line x1="720" y1="0" x2="720" y2="480"/>
+            </g>
+            <!-- Ural River (flows north-south through center) -->
+            <path d="M 395 0 C 388 60 410 100 400 150 C 390 200 405 240 395 290 C 385 340 400 380 395 480" stroke="#1e6a9a" stroke-width="28" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <path d="M 395 0 C 388 60 410 100 400 150 C 390 200 405 240 395 290 C 385 340 400 380 395 480" stroke="#2a8fcc" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.4"/>
+            <path d="M 395 0 C 388 60 410 100 400 150 C 390 200 405 240 395 290 C 385 340 400 380 395 480" stroke="#4ab8f0" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.35"/>
+            <!-- River label -->
+            <text x="420" y="240" fill="#4ab8f0" font-size="11" font-family="sans-serif" opacity="0.7" transform="rotate(-85, 420, 240)">URAL RIVER — ЖАЙЫҚ</text>
+
+            <!-- City districts - Left Bank (west of river) -->
+            <rect x="60" y="60" width="310" height="360" rx="4" fill="#0d2a3a" stroke="#1a4a6a" stroke-width="1" opacity="0.5"/>
+            <text x="210" y="90" text-anchor="middle" fill="#3a8abf" font-size="11" font-family="sans-serif" opacity="0.7" font-weight="bold">LEFT BANK — СОЛТҮСТІК</text>
+
+            <!-- Right Bank (east of river) -->
+            <rect x="420" y="60" width="340" height="360" rx="4" fill="#0d2a20" stroke="#1a4a30" stroke-width="1" opacity="0.4"/>
+            <text x="590" y="90" text-anchor="middle" fill="#3a9a6a" font-size="11" font-family="sans-serif" opacity="0.7" font-weight="bold">RIGHT BANK — ОҢТҮСТІК</text>
+
+            <!-- Roads network schematic -->
+            <!-- Main avenue horizontal (Azattyk)-->
+            <line x1="60" y1="200" x2="760" y2="200" stroke="#2a4060" stroke-width="6" opacity="0.8"/>
+            <line x1="60" y1="200" x2="760" y2="200" stroke="#3a6090" stroke-width="2" opacity="0.5"/>
+            <!-- Secondary roads -->
+            <line x1="60" y1="280" x2="760" y2="280" stroke="#1e3050" stroke-width="4" opacity="0.6"/>
+            <line x1="60" y1="140" x2="760" y2="140" stroke="#1e3050" stroke-width="4" opacity="0.6"/>
+            <line x1="160" y1="60" x2="160" y2="420" stroke="#1e3050" stroke-width="3" opacity="0.5"/>
+            <line x1="260" y1="60" x2="260" y2="420" stroke="#1e3050" stroke-width="3" opacity="0.5"/>
+            <line x1="540" y1="60" x2="540" y2="420" stroke="#1e3050" stroke-width="3" opacity="0.5"/>
+            <line x1="660" y1="60" x2="660" y2="420" stroke="#1e3050" stroke-width="3" opacity="0.5"/>
+            <!-- N113 highway (to Tengiz) going right -->
+            <path d="M 760 280 Q 790 290 800 280" stroke="#e67e22" stroke-width="3" fill="none" opacity="0.6" stroke-dasharray="8,4"/>
+            <text x="740" y="300" fill="#e67e22" font-size="9" font-family="sans-serif" opacity="0.8">→ N-113 TENGIZ</text>
+
+            <!-- City blocks -->
+            <rect x="80" y="110" width="60" height="50" rx="2" fill="#0f2535" stroke="#1a3a50" stroke-width="1" opacity="0.8"/>
+            <rect x="160" y="110" width="80" height="50" rx="2" fill="#0f2535" stroke="#1a3a50" stroke-width="1" opacity="0.8"/>
+            <rect x="80" y="210" width="55" height="55" rx="2" fill="#0f2535" stroke="#1a3a50" stroke-width="1" opacity="0.8"/>
+            <rect x="160" y="210" width="85" height="55" rx="2" fill="#0f2535" stroke="#1a3a50" stroke-width="1" opacity="0.8"/>
+            <rect x="270" y="110" width="95" height="50" rx="2" fill="#0f2535" stroke="#1a3a50" stroke-width="1" opacity="0.8"/>
+            <rect x="270" y="210" width="95" height="55" rx="2" fill="#0f2535" stroke="#1a3a50" stroke-width="1" opacity="0.8"/>
+            <rect x="80" y="300" width="130" height="60" rx="2" fill="#0f2535" stroke="#1a3a50" stroke-width="1" opacity="0.8"/>
+            <rect x="240" y="300" width="120" height="60" rx="2" fill="#0f2535" stroke="#1a3a50" stroke-width="1" opacity="0.8"/>
+            <!-- Right bank blocks -->
+            <rect x="440" y="110" width="75" height="50" rx="2" fill="#0d2820" stroke="#1a4a30" stroke-width="1" opacity="0.8"/>
+            <rect x="540" y="110" width="90" height="50" rx="2" fill="#0d2820" stroke="#1a4a30" stroke-width="1" opacity="0.8"/>
+            <rect x="660" y="110" width="80" height="50" rx="2" fill="#0d2820" stroke="#1a4a30" stroke-width="1" opacity="0.8"/>
+            <rect x="440" y="210" width="75" height="55" rx="2" fill="#0d2820" stroke="#1a4a30" stroke-width="1" opacity="0.8"/>
+            <rect x="540" y="210" width="90" height="55" rx="2" fill="#0d2820" stroke="#1a4a30" stroke-width="1" opacity="0.8"/>
+            <rect x="660" y="210" width="80" height="55" rx="2" fill="#0d2820" stroke="#1a4a30" stroke-width="1" opacity="0.8"/>
+            <rect x="440" y="300" width="170" height="60" rx="2" fill="#0d2820" stroke="#1a4a30" stroke-width="1" opacity="0.8"/>
+            <rect x="640" y="300" width="100" height="60" rx="2" fill="#0d2820" stroke="#1a4a30" stroke-width="1" opacity="0.8"/>
+            <!-- Industrial zone bottom right -->
+            <rect x="550" y="370" width="180" height="90" rx="4" fill="#1a1005" stroke="#3a2510" stroke-width="1.5" opacity="0.8"/>
+            <text x="640" y="420" text-anchor="middle" fill="#c8a040" font-size="9" font-family="sans-serif" opacity="0.7">INDUSTRIAL ZONE</text>
+            <!-- Airport -->
+            <rect x="80" y="370" width="120" height="80" rx="4" fill="#0a2515" stroke="#1a4030" stroke-width="1.5" opacity="0.6"/>
+            <text x="140" y="415" text-anchor="middle" fill="#4aaf70" font-size="9" font-family="sans-serif" opacity="0.7">✈ AIRPORT</text>
+
+            <!-- Compass -->
+            <g transform="translate(755, 50)">
+              <circle r="20" fill="rgba(10,20,30,0.8)" stroke="#2e6da4" stroke-width="1.5"/>
+              <polygon points="0,-14 4,4 0,2 -4,4" fill="#e74c3c"/>
+              <polygon points="0,14 4,-4 0,-2 -4,-4" fill="#778899"/>
+              <text x="0" y="-17" text-anchor="middle" fill="#e74c3c" font-size="8" font-family="sans-serif" font-weight="bold">N</text>
+            </g>
+            <!-- Scale bar -->
+            <g transform="translate(30, 450)">
+              <rect width="80" height="4" fill="#2e6da4" opacity="0.7"/>
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#2e6da4" stroke-width="1.5"/>
+              <line x1="80" y1="0" x2="80" y2="8" stroke="#2e6da4" stroke-width="1.5"/>
+              <text x="40" y="20" text-anchor="middle" fill="#4a9fd4" font-size="9" font-family="sans-serif">2 km</text>
+            </g>
+            <!-- Map title -->
+            <text x="400" y="22" text-anchor="middle" fill="#4a9fd4" font-size="13" font-family="sans-serif" font-weight="bold" opacity="0.9">ATYRAU — АТЫРАУ — Infrastructure Problem Map</text>
+
+            <!-- Road label -->
+            <text x="400" y="195" text-anchor="middle" fill="#6a9abf" font-size="9" font-family="sans-serif" opacity="0.9">AZATTYK AVE. — ПРОСПЕКТ АЗАТТЫК</text>
+          </svg>
+
+          <!-- Map Pins (absolute positioned over SVG) -->
+          <!-- Pin 1: Satpaev St road damage (left bank, center) -->
+          <div class="map-pin pin-critical" style="left:32%;top:47%"
+               onclick="showMapDetail('Satpaev Street Subsidence','Roads & Transport','Repeated pavement failures on one of Atyrau\'s main arteries due to poor drainage over old irrigation channels. Full reconstruction has been performed 3 times since 2000 without permanent results. Affects ~18,000 vehicles per day.')">
+            <div class="pin-body"><span>🚧</span></div>
+            <div class="pin-label">Satpaev St.</div>
+          </div>
+          <!-- Pin 2: Water main break cluster (left bank north) -->
+          <div class="map-pin pin-high" style="left:25%;top:28%"
+               onclick="showMapDetail('Water Main Break Cluster — Zhilgorodok','Water & Sanitation','This district has recorded over 120 pipe break incidents in 2023 alone. Main distribution pipes date to 1968–1972, causing frequent supply interruptions. Up to 8 hours/day without water in some buildings during winter.')">
+            <div class="pin-body"><span>💧</span></div>
+            <div class="pin-label">Zhilgorodok</div>
+          </div>
+          <!-- Pin 3: Industrial contamination (right bank, south) -->
+          <div class="map-pin pin-critical" style="left:71%;top:78%"
+               onclick="showMapDetail('Industrial Contamination Zone','Environmental Pollution','Decades of petrochemical activity have left hydrocarbon-contaminated soils across the southern industrial zone. Groundwater monitoring wells show TPH (total petroleum hydrocarbons) at 40× Kazakhstan standards in some locations.')">
+            <div class="pin-body"><span>☣</span></div>
+            <div class="pin-label">Industrial Zone</div>
+          </div>
+          <!-- Pin 4: Old housing district -->
+          <div class="map-pin pin-high" style="left:58%;top:45%"
+               onclick="showMapDetail('Soviet-Era Housing Block District','Housing & Urban Development','Cluster of 1960s–1970s khrushchyovka apartment blocks. Building audits in 2022 found 14 buildings with structural deficiencies requiring emergency repairs. Residents have filed over 300 maintenance complaints unresolved since 2021.')">
+            <div class="pin-body"><span>🏗</span></div>
+            <div class="pin-label">Old Housing</div>
+          </div>
+          <!-- Pin 5: Ural bridge / flood zone -->
+          <div class="map-pin pin-med" style="left:49%;top:55%"
+               onclick="showMapDetail('Ural River Bridge & Flood Zone','Roads & Environment','The main bridge over the Ural River requires structural assessment. During spring floods (April–May), adjacent road sections are inundated for 3–6 weeks, cutting left-bank access. The flood protection embankment needs raising by 1.2 metres.')">
+            <div class="pin-body"><span>🌉</span></div>
+            <div class="pin-label">Ural Bridge</div>
+          </div>
+          <!-- Pin 6: Airport road -->
+          <div class="map-pin pin-high" style="left:18%;top:72%"
+               onclick="showMapDetail('Airport Access Road Degradation','Roads & Transport','The 4 km road to Atyrau International Airport has not been resurfaced since 2015. Heavy freight vehicles use it as a bypass route. Current IRI (International Roughness Index) measurement: 7.4 — classified as \'very rough\', requiring reconstruction.')">
+            <div class="pin-body"><span>✈</span></div>
+            <div class="pin-label">Airport Rd.</div>
+          </div>
+          <!-- Pin 7: Informal settlement -->
+          <div class="map-pin pin-med" style="left:82%;top:30%"
+               onclick="showMapDetail('Peripheral Informal Settlement — North Right Bank','Housing & Urban Development','Unplanned residential development housing ~8,000 people. 60% of homes lack gas supply; residents burn coal and wood for heating. No central sewage system — pit latrines pose groundwater contamination risk. Roads are unpaved tracks.')">
+            <div class="pin-body"><span>🏘</span></div>
+            <div class="pin-label">N. Settlement</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-legend-sidebar">
+        <div class="map-legend-card">
+          <div class="legend-title">SEVERITY LEGEND</div>
+          <div class="legend-item"><span class="legend-dot critical"></span> Critical — Immediate risk</div>
+          <div class="legend-item"><span class="legend-dot high"></span> High — Significant problem</div>
+          <div class="legend-item"><span class="legend-dot med"></span> Medium — Monitoring needed</div>
+        </div>
+        <div class="map-legend-card">
+          <div class="legend-title">CATEGORIES</div>
+          <div class="legend-item">🚧 Roads & Transport</div>
+          <div class="legend-item">💧 Water & Sanitation</div>
+          <div class="legend-item">☣ Environmental</div>
+          <div class="legend-item">🏗 Urban Development</div>
+        </div>
+        <div id="map-detail-panel">
+          <div class="detail-name" id="detail-name">—</div>
+          <div class="detail-type" id="detail-type">—</div>
+          <div class="detail-desc" id="detail-desc">Click a pin to see details.</div>
+          <button class="detail-close" onclick="closeMapDetail()">✕ Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== ANALYTICS ======== -->
+<section id="analytics">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Data & Analytics</div>
+      <h2 class="section-title">Infrastructure <span>by the Numbers</span></h2>
+      <p class="section-desc">Data sourced from public government reports, NGO monitoring, and academic studies on Atyrau Oblast infrastructure and environmental conditions.</p>
+    </div>
+
+    <div class="stat-grid animate-in" style="margin-bottom:2.5rem">
+      <div class="stat-pill"><div class="stat-num">320<span class="stat-unit">K</span></div><div class="stat-lbl">City Population (2024 est.)</div></div>
+      <div class="stat-pill"><div class="stat-num">68<span class="stat-unit">%</span></div><div class="stat-lbl">Roads Requiring Repair</div></div>
+      <div class="stat-pill"><div class="stat-num">35<span class="stat-unit">%</span></div><div class="stat-lbl">Water Lost to Leaks</div></div>
+      <div class="stat-pill"><div class="stat-num">480<span class="stat-unit">+</span></div><div class="stat-lbl">Annual Pipe Breaks</div></div>
+      <div class="stat-pill"><div class="stat-num">4<span class="stat-unit">×</span></div><div class="stat-lbl">WHO Air Quality Limit</div></div>
+      <div class="stat-pill"><div class="stat-num">8.4<span class="stat-unit">K ha</span></div><div class="stat-lbl">Contaminated Land</div></div>
+    </div>
+
+    <div class="charts-grid animate-in">
+      <div class="chart-card">
+        <div class="chart-title">Infrastructure Condition Rating</div>
+        <div class="chart-sub">Percentage of each system rated in poor or critical condition</div>
+        <div class="chart-wrap"><canvas id="chart-bar"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Annual Maintenance Budget vs. Need</div>
+        <div class="chart-sub">Actual budget spent vs. estimated need (billion KZT)</div>
+        <div class="chart-wrap"><canvas id="chart-line"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Infrastructure Issue Distribution</div>
+        <div class="chart-sub">Reported issues by category (2023)</div>
+        <div class="chart-wrap"><canvas id="chart-doughnut"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Water Pipeline Age Profile</div>
+        <div class="chart-sub">Pipe network length by installation decade (km)</div>
+        <div class="chart-wrap"><canvas id="chart-pipe"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== BLOG ======== -->
+<section id="blog">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Articles & Analysis</div>
+      <h2 class="section-title">In-Depth <span>Coverage</span></h2>
+      <p class="section-desc">Explore detailed articles on Atyrau's infrastructure challenges, written for policymakers, researchers, residents, and international observers.</p>
+    </div>
+    <div class="blog-grid animate-in" id="blog-grid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Blog overlay modal -->
+<div class="blog-overlay" id="blog-overlay" onclick="closeBlogModal(event)">
+  <div class="blog-modal">
+    <button class="modal-close" onclick="closeBlogModalDirect()">✕</button>
+    <div class="blog-cat" id="modal-cat" style="margin-bottom:0.8rem;display:inline-block;background:var(--ice);color:var(--steel);padding:4px 12px;border-radius:10px;font-size:0.75rem;font-weight:600"></div>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <div class="blog-meta" style="margin-bottom:1.5rem">
+      <span id="modal-date"></span>
+      <span id="modal-author"></span>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ======== COMMUNITY ======== -->
+<section id="community">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Community Discussion</div>
+      <h2 class="section-title">Voices from <span>Atyrau</span></h2>
+      <p class="section-desc">Residents, engineers, and urban planners share their observations, experiences, and ideas for improving Atyrau's infrastructure.</p>
+    </div>
+    <div class="community-layout animate-in">
+      <div>
+        <div class="discussion-list" id="comment-list">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+      <div class="community-sidebar">
+        <div class="new-comment-card">
+          <div class="new-comment-title">💬 Join the Discussion</div>
+          <div class="form-group">
+            <input class="form-input" type="text" id="c-name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <select class="form-select" id="c-topic">
+              <option value="">Select a topic...</option>
+              <option>Roads & Transport</option>
+              <option>Water & Sanitation</option>
+              <option>Environmental Issues</option>
+              <option>Housing & Urban Dev.</option>
+              <option>General Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea class="form-textarea" id="c-text" placeholder="Share your experience or observation..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="addComment()">Post Comment</button>
+          <div id="c-success" style="color:var(--olive);font-size:0.8rem;margin-top:0.6rem;display:none">✓ Comment posted!</div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-title">🔥 Trending Topics</div>
+          <div class="trending-item"><span class="trend-num">1</span>Spring flood road damage 2024</div>
+          <div class="trending-item"><span class="trend-num">2</span>Zhilgorodok water pressure</div>
+          <div class="trending-item"><span class="trend-num">3</span>Kashagan H₂S monitoring</div>
+          <div class="trending-item"><span class="trend-num">4</span>Social housing wait times</div>
+          <div class="trending-item"><span class="trend-num">5</span>Airport road reconstruction</div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-title">📊 Community Stats</div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap">
+            <div style="text-align:center">
+              <div style="font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--steel)" id="comment-count">8</div>
+              <div style="font-size:0.72rem;color:var(--gray)">Comments</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--steel)">247</div>
+              <div style="font-size:0.72rem;color:var(--gray)">Issues Reported</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:var(--font-head);font-size:1.5rem;font-weight:800;color:var(--steel)">1.4K</div>
+              <div style="font-size:0.72rem;color:var(--gray)">Monthly Readers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== REPORT ======== -->
+<section id="report">
+  <div class="container">
+    <div class="section-header animate-in">
+      <div class="section-label">Report an Issue</div>
+      <h2 class="section-title">Seen a <span>Problem?</span> Report It</h2>
+      <p class="section-desc">Help us document infrastructure issues across Atyrau. Your reports contribute to our database and support advocacy efforts with city authorities.</p>
+    </div>
+    <div class="report-layout animate-in">
+      <div class="report-form">
+        <div class="rf-row">
+          <div class="rf-group">
+            <label class="rf-label">Full Name *</label>
+            <input class="rf-input" type="text" id="rf-name" placeholder="Aibek Seitkali">
+            <div class="rf-error" id="err-name">Please enter your name.</div>
+          </div>
+          <div class="rf-group">
+            <label class="rf-label">Email Address</label>
+            <input class="rf-input" type="email" id="rf-email" placeholder="your@email.com">
+            <div class="rf-error" id="err-email">Please enter a valid email.</div>
+          </div>
+        </div>
+        <div class="rf-row">
+          <div class="rf-group">
+            <label class="rf-label">Issue Type *</label>
+            <select class="rf-select" id="rf-type">
+              <option value="">Select category...</option>
+              <option>Road Damage / Potholes</option>
+              <option>Road Flooding</option>
+              <option>Water Supply Outage</option>
+              <option>Pipe Leak / Break</option>
+              <option>Air Quality / Odor</option>
+              <option>Soil / Water Contamination</option>
+              <option>Building Structural Issue</option>
+              <option>Illegal Dumping</option>
+              <option>Street Lighting Failure</option>
+              <option>Other Infrastructure</option>
+            </select>
+            <div class="rf-error" id="err-type">Please select an issue type.</div>
+          </div>
+          <div class="rf-group">
+            <label class="rf-label">Severity</label>
+            <select class="rf-select" id="rf-severity">
+              <option value="medium">Medium — Noticeable problem</option>
+              <option value="high">High — Daily disruption</option>
+              <option value="critical">Critical — Safety risk</option>
+              <option value="low">Low — Minor issue</option>
+            </select>
+          </div>
+        </div>
+        <div class="rf-group">
+          <label class="rf-label">Location / Address *</label>
+          <input class="rf-input" type="text" id="rf-location" placeholder="e.g. Satpaev Street near intersection with Aiteke bi">
+          <div class="rf-error" id="err-location">Please describe the location.</div>
+        </div>
+        <div class="rf-group">
+          <label class="rf-label">Description *</label>
+          <textarea class="rf-textarea" id="rf-desc" placeholder="Describe the issue in detail. When did it start? How does it affect residents? Any relevant observations..."></textarea>
+          <div class="rf-error" id="err-desc">Please provide a description (minimum 20 characters).</div>
+        </div>
+        <div class="rf-group">
+          <label class="rf-label">How long has this issue persisted?</label>
+          <select class="rf-select" id="rf-duration">
+            <option>Less than 1 week</option>
+            <option>1–4 weeks</option>
+            <option selected>1–6 months</option>
+            <option>6–12 months</option>
+            <option>Over 1 year</option>
+            <option>Multiple years</option>
+          </select>
+        </div>
+        <button class="rf-submit" onclick="submitReport()">📋 Submit Report</button>
+        <div class="rf-success" id="rf-success">
+          ✅ Thank you! Your report has been recorded. Reference number: <strong id="ref-num"></strong>. We will review it within 48 hours.
+        </div>
+      </div>
+
+      <div class="report-info">
+        <div class="report-info-card">
+          <div class="ri-title">📌 Why Report?</div>
+          <div class="ri-item"><span class="ri-icon">📊</span>Reports build a verified database of infrastructure problems in Atyrau.</div>
+          <div class="ri-item"><span class="ri-icon">🏛</span>Aggregated data supports official requests to the Atyrau Akimat (city authority).</div>
+          <div class="ri-item"><span class="ri-icon">📰</span>Documented cases attract media attention and public pressure for resolution.</div>
+          <div class="ri-item"><span class="ri-icon">🤝</span>Your report may be shared anonymously with NGOs and research institutions.</div>
+        </div>
+        <div class="report-info-card">
+          <div class="ri-title">📋 Recent Reports</div>
+          <div class="recent-reports" id="recent-reports">
+            <div class="recent-report-item">
+              <div class="rr-dot" style="background:#e74c3c"></div>
+              <div class="rr-text"><strong>Road Flooding — Privokzalniy</strong>Standing water 40cm deep on Vokzalnaya St after rain. 3 days unresolved.</div>
+            </div>
+            <div class="recent-report-item">
+              <div class="rr-dot" style="background:#e67e22"></div>
+              <div class="rr-text"><strong>Water Supply Outage — Micro-district 5</strong>No hot water for 11 days. District heating company unresponsive.</div>
+            </div>
+            <div class="recent-report-item">
+              <div class="rr-dot" style="background:#e74c3c"></div>
+              <div class="rr-text"><strong>Air Quality — Industrial Zone</strong>Strong sulfur smell overnight 22–23 April. Eyes and throat irritation reported by 3 families.</div>
+            </div>
+            <div class="recent-report-item">
+              <div class="rr-dot" style="background:#e67e22"></div>
+              <div class="rr-text"><strong>Building Issue — ul. Karatay 14</strong>Visible crack in load-bearing wall, panel block. Residents alarmed.</div>
+            </div>
+            <div class="recent-report-item">
+              <div class="rr-dot" style="background:#4a9fd4"></div>
+              <div class="rr-text"><strong>Street Lighting — Airport Road</strong>1.2km stretch with no functioning lights for 3 months. Safety risk at night.</div>
+            </div>
+          </div>
+        </div>
+        <div class="report-info-card">
+          <div class="ri-title">📞 Emergency Contacts</div>
+          <div class="ri-item"><span class="ri-icon">🚒</span><div><strong style="color:var(--white)">Emergency Services:</strong> 112</div></div>
+          <div class="ri-item"><span class="ri-icon">💧</span><div><strong style="color:var(--white)">Water Utility (ATZhK):</strong> +7 (7122) 25-55-55</div></div>
+          <div class="ri-item"><span class="ri-icon">🏛</span><div><strong style="color:var(--white)">Atyrau Akimat:</strong> +7 (7122) 27-75-00</div></div>
+          <div class="ri-item"><span class="ri-icon">☣</span><div><strong style="color:var(--white)">Environmental Agency:</strong> +7 (7122) 22-10-30</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">🏙 Atyrau Infrastructure Watch</div>
+        <p class="footer-desc">An independent educational platform documenting infrastructure challenges in Atyrau, Kazakhstan. Our mission is to inform citizens, support researchers, and advocate for better urban services in the Caspian region.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Sections</div>
+        <a href="#overview" class="footer-link">Overview</a>
+        <a href="#roads" class="footer-link">Roads</a>
+        <a href="#water" class="footer-link">Water Supply</a>
+        <a href="#environment" class="footer-link">Environment</a>
+        <a href="#urban" class="footer-link">Urban Dev.</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <a href="#analytics" class="footer-link">Data & Charts</a>
+        <a href="#blog" class="footer-link">Articles</a>
+        <a href="#map-section" class="footer-link">Problem Map</a>
+        <a href="#community" class="footer-link">Community</a>
+        <a href="#report" class="footer-link">Report Issue</a>
+      </div>
+      <div>
+        <div class="footer-col-title">About</div>
+        <span class="footer-link">Mission Statement</span>
+        <span class="footer-link">Data Sources</span>
+        <span class="footer-link">Methodology</span>
+        <span class="footer-link">Contact</span>
+        <span class="footer-link">Privacy Policy</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Atyrau Infrastructure Watch — Educational Resource</span>
+      <span>Data sourced from public government reports & academic research</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ========== DATA ==========
+const blogPosts = [
+  {
+    cat: 'Roads',
+    date: 'March 15, 2024',
+    author: 'Dr. Zarina Bekova',
+    title: 'The Annual Thaw-Freeze Cycle Destroying Atyrau\'s Roads',
+    excerpt: 'Atyrau\'s extreme climate — temperatures ranging from –35°C to +45°C — subjects road pavements to more freeze-thaw cycles per year than almost any major city in Central Asia. This article examines why standard patching fails and what engineering solutions exist.',
+    color: '#1e3a6a',
+    icon: '🛣',
+    body: `
+      <p>Atyrau presents one of the most demanding environments for road pavement engineering in Central Asia. The city experiences an average of 80–110 freeze-thaw cycles per year — defined as a 24-hour period during which temperatures cross the 0°C threshold — far exceeding values typical of more temperate climates.</p>
+      <h3>The Physics of Pavement Failure</h3>
+      <p>When water infiltrates pavement cracks (inevitable in all asphalt surfaces), overnight freezing causes volumetric expansion of approximately 9%, forcing the crack wider. Upon thawing, the now-enlarged crack admits more water. After dozens of cycles, structural failure is inevitable — manifesting as potholes, longitudinal cracking, and surface delamination.</p>
+      <p>Atyrau's soils compound the problem. Many road foundations rest on silty, frost-susceptible soils deposited by the Ural River's historic floodplain. These soils exhibit severe frost heaving — upward displacement during freezing — which stresses pavement from below even if the surface is intact.</p>
+      <h3>Why Patching Fails Within Months</h3>
+      <p>The dominant maintenance approach — hot or cold mix asphalt patching — addresses surface symptoms without resolving base course deterioration or drainage deficiencies. Studies of Atyrau's road maintenance records show that 73% of patched potholes show recurrence within one cold-season cycle.</p>
+      <h3>Solutions That Work</h3>
+      <p>The most effective approaches in comparable climates include:</p>
+      <ul>
+        <li>Full-depth reclamation (FDR) — grinding and restabilizing the entire pavement structure</li>
+        <li>Improved subsurface drainage via French drains alongside carriageways</li>
+        <li>Modified bitumen binders with polymer additives for improved flexibility at low temperatures</li>
+        <li>Geosynthetic reinforcement grids in the base course</li>
+        <li>Adequate pavement thickness design accounting for heavy industrial vehicles</li>
+      </ul>
+      <p>The cost of proper reconstruction is roughly 8× the cost of reactive patching per lane-km — but with a design life of 20–25 years versus 1–3 years for patches, the lifecycle economics strongly favor reconstruction for any route carrying over 3,000 vehicles per day.</p>
+    `
+  },
+  {
+    cat: 'Water',
+    date: 'January 28, 2024',
+    author: 'Marat Dzhaksybekov, Engineer',
+    title: 'Atyrau\'s Aging Pipes: A Time Bomb Under the Streets',
+    excerpt: 'Over 60% of Atyrau\'s water distribution pipes exceed their design service life. This investigation maps where the highest-risk sections are, what failures they cause, and what a realistic renovation program would look like.',
+    color: '#0d2a4a',
+    icon: '💧',
+    body: `
+      <p>In 2023, Atyrau's water utility (ATZhK) recorded 484 pipe break incidents — an average of more than one per day. The true figure is likely higher, as minor seeps and micro-leaks often go unreported until they become sinkholes or cause building subsidence.</p>
+      <h3>The Age Profile Problem</h3>
+      <p>Soviet-era water infrastructure was typically designed for a 25–30 year service life using grey cast iron pipe. Atyrau's distribution system was substantially built between 1960 and 1985, meaning much of it is 40–65 years old. The saline, high-chloride soils near the Caspian coast accelerate external corrosion, while the city's moderately mineralized water supply causes internal scaling and corrosion.</p>
+      <h3>Economic Impact</h3>
+      <p>The 35% non-revenue water figure — water produced but never billed due to leaks and meter inaccuracies — represents a direct financial loss to the utility. At current water tariffs and production volumes, this equals approximately 1.2 billion KZT annually in lost revenue. Simultaneously, emergency repair costs for break incidents consume budget that could fund planned rehabilitation.</p>
+      <h3>Highest Risk Areas</h3>
+      <p>Based on break frequency data and pipe age maps, the highest-risk zones include: the central Zhilgorodok distribution network (primarily 1960s–1965 cast iron), the Micro-district 5–8 trunk mains (1970s asbestos cement pipe), and several transmission mains crossing the Ural River floodplain subject to differential soil settlement.</p>
+      <h3>The Path Forward</h3>
+      <p>A full pipe rehabilitation program for Atyrau is estimated to require approximately 85 billion KZT over 10–15 years. The current annual capital investment in water infrastructure is approximately 4–6 billion KZT — meaning at current funding levels, the backlog will grow faster than it can be addressed. A case exists for national-level co-financing given the city's strategic importance to Kazakhstan's oil industry.</p>
+    `
+  },
+  {
+    cat: 'Environment',
+    date: 'November 5, 2023',
+    author: 'Ainur Seitkali, Ecologist',
+    title: 'The Invisible Threat: H₂S Emissions and Public Health in Atyrau',
+    excerpt: 'Hydrogen sulfide from Tengiz and Kashagan oilfields has been the subject of concern for decades. This article reviews the health evidence, community impacts, and the regulatory frameworks — and gaps — governing emissions monitoring.',
+    color: '#0d2a1a',
+    icon: '☁️',
+    body: `
+      <p>Hydrogen sulfide (H₂S) is a colorless gas with a characteristic "rotten egg" odor detectable by humans at concentrations as low as 0.5 ppb. At higher concentrations, it causes eye irritation, respiratory distress, headaches, and at extreme levels, rapid incapacitation and death. The oil and gas fields of the Atyrau region produce crude with among the highest H₂S concentrations anywhere in the world — Tengiz crude contains up to 25% H₂S by weight.</p>
+      <h3>Documented Incidents</h3>
+      <p>The most significant recent incident occurred during the Kashagan startup in 2013, when H₂S leaks from pipeline cracks triggered emergency procedures and forced temporary production shutdown. Residents in Atyrau city, 60 km from the Kashagan artificial islands, reported elevated odor episodes during adverse wind conditions.</p>
+      <p>Prior to the AGNU and Tengiz expansion projects installing improved H₂S processing, several fatalities among oilfield workers were attributed to acute H₂S exposure at Tengizchevroil facilities in the 1990s–2000s.</p>
+      <h3>Monitoring Gaps</h3>
+      <p>Kazakhstan's national air quality monitoring network in Atyrau consists of four fixed monitoring stations managed by Kazhydromet. Critics note that station placement was historically optimized for the prevailing westerly winds and may underrepresent concentrations in eastern residential districts when wind directions shift. Community-based monitoring efforts using portable sensors have recorded episodic H₂S levels 2–4× the Kazakhstan permissible concentration (0.008 mg/m³) during night-time wind shifts.</p>
+      <h3>Health Data</h3>
+      <p>Atyrau Oblast's respiratory disease rate is 18% above the Kazakhstan national average. Establishing causation is difficult given multiple confounding factors, but multiple academic studies published between 2015–2022 found statistically significant correlations between oil industry activity proximity and respiratory and neurological symptom prevalence.</p>
+    `
+  },
+  {
+    cat: 'Urban',
+    date: 'September 12, 2023',
+    author: 'Rashid Akhmetov, Urban Planner',
+    title: 'Oil Wealth, Housing Poverty: Atyrau\'s Urban Paradox',
+    excerpt: 'Atyrau produces billions of dollars in oil revenue for Kazakhstan yet tens of thousands of its residents wait years for adequate housing. This piece examines the structural reasons behind this paradox and what urban planning reforms could address it.',
+    color: '#2a1a05',
+    icon: '🏗',
+    body: `
+      <p>Few cities in the world offer a more striking illustration of resource-curse dynamics at the urban scale than Atyrau. The city sits atop the Tengiz oilfield — one of the top five producing fields globally — and processes billions of dollars in crude every year. Yet its social housing waiting list exceeds 22,000 families, its Soviet-era apartment blocks crumble, and peripheral settlements lack basic utilities.</p>
+      <h3>How Did This Happen?</h3>
+      <p>Oil revenues in Kazakhstan flow primarily to the national budget and the National Fund (sovereign wealth fund), with limited mechanisms for direct allocation to producing municipalities. Atyrau Oblast's share of the fiscal pie has historically been disproportionately small relative to the value extracted from its territory. While this has improved somewhat since the mid-2010s, the cumulative infrastructure deficit from decades of under-investment cannot be rapidly addressed.</p>
+      <h3>Migration Pressure</h3>
+      <p>The oil boom drew workers from across Kazakhstan and Central Asia. Atyrau's population grew from approximately 130,000 in 1991 to over 320,000 today — a 146% increase. Urban planning capacity never kept pace. Land was allocated for residential construction without corresponding commitments to road, utility, or social infrastructure funding. Developers built housing blocks legally but left connection to gas, heating, and sewerage systems as "future work" that often never materialized.</p>
+      <h3>The Khrushchyovka Challenge</h3>
+      <p>Nationwide Kazakhstan has struggled with the legacy of Soviet-era 5-storey panel apartment blocks (khrushchyovki). These buildings, with design lives of 25–50 years, are now 50–65 years old. Many show structural deficiencies, failing roof systems, non-functional elevators (absent by design), and heating systems requiring replacement. Renovation is technically feasible but economically and legally complex given the condominium ownership structures. Demolition and replacement is politically sensitive and logistically enormous.</p>
+      <h3>What Could Change?</h3>
+      <p>Urban planners have proposed several approaches: a dedicated municipal infrastructure levy on oil production royalties; accelerated social housing construction programs using modular construction; a legal framework for khrushchyovka block-by-block demolition and replacement with higher-density modern blocks; and utility extension programs for peripheral settlements tied to property registration requirements. Each faces implementation barriers, but the baseline — doing nothing — is increasingly untenable.</p>
+    `
+  },
+  {
+    cat: 'Water',
+    date: 'July 18, 2023',
+    author: 'Gulsaule Bekzhan',
+    title: 'Spring Floods and Infrastructure Resilience: Atyrau at Risk',
+    excerpt: 'The Ural River\'s spring flood pulse is a natural phenomenon that Atyrau has coexisted with for centuries. But climate change and urban expansion are intensifying the conflict between floodplain dynamics and a growing city.',
+    color: '#0a1a3a',
+    icon: '🌊',
+    body: `
+      <p>Every spring, snowmelt from the southern Urals sends a flood pulse down the Ural River that raises water levels in Atyrau by 4–8 metres above low-season flows. The city was historically built to accommodate this — but as urban expansion pushes residential development into the historic floodplain, the tension between natural hydrology and city infrastructure intensifies.</p>
+      <h3>What Floods in Atyrau</h3>
+      <p>During peak flood years (2017 was particularly severe), water inundates: approximately 150 km of roads in low-lying districts; 6–8 of the city's 14 water utility pumping stations; the airport approach road (requiring passenger rerouting); dozens of basement-level utility substations; and peripheral settlements in the eastern and northern outskirts lacking flood embankments.</p>
+      <h3>Climate Trend</h3>
+      <p>Analysis of Ural River flow records since 1950 shows increased variability in flood peak timing and magnitude. Warmer Eurasian winters lead to reduced snowpack but more intense, rapid melt events. The result is greater year-to-year unpredictability — making infrastructure design for a "typical" flood increasingly meaningless.</p>
+      <h3>Infrastructure Adaptation Options</h3>
+      <p>Flood resilience options for Atyrau include: raising embankment crest levels along the most vulnerable urban reach; installing submersible pumping stations rated for 6 metres of inundation; elevating critical utility substations and transformer vaults; implementing flood-resilient road base designs with drainage infrastructure; and prohibiting new construction within the 20-year flood zone. Most of these are technically straightforward — the binding constraint is capital funding and institutional coordination.</p>
+    `
+  },
+  {
+    cat: 'Environment',
+    date: 'May 3, 2023',
+    author: 'Atyrau Infrastructure Watch Team',
+    title: 'Caspian Sea Contamination: Connecting Dots from Oilfield to Shore',
+    excerpt: 'The Northern Caspian is one of the world\'s most biologically sensitive shallow sea environments — and one of its most heavily exploited oil provinces. This review traces contamination pathways from onshore and offshore operations to the sea\'s ecosystem.',
+    color: '#0d201a',
+    icon: '🐟',
+    body: `
+      <p>The Northern Caspian Sea, where the Ural River delivers Atyrau's drainage to the open sea, is simultaneously a critical habitat for endemic species and the focus of one of the world's largest oil development programs. Understanding how these coexist — or fail to — requires tracing contamination pathways from multiple sources.</p>
+      <h3>Pathway 1: Direct Offshore Operations</h3>
+      <p>The Kashagan field, located on artificial islands 80 km offshore in the Northern Caspian, was the site of significant oil spills and gas leaks during its troubled development and early production. Produced water management and the risk of pipeline failures in an ice-affected environment remain ongoing concerns.</p>
+      <h3>Pathway 2: River-Borne Contaminants</h3>
+      <p>The Ural River transports urban runoff from Atyrau's streets, industrial areas, and wastewater treatment plant effluent directly to the Caspian. Spring flood events mobilize contaminated sediments from oilfield-adjacent floodplains, creating episodic contamination pulses. Monitoring data shows elevated PAH (polycyclic aromatic hydrocarbon) concentrations in Ural River sediments within the city limits.</p>
+      <h3>Pathway 3: Atmospheric Deposition</h3>
+      <p>Combustion of associated gas (gas flaring) at TCO and Kashagan deposits particulate matter and unburnt hydrocarbons over a wide downwind area. Dry and wet deposition brings these materials into the Caspian catchment.</p>
+      <h3>Ecosystem Impact</h3>
+      <p>The Beluga sturgeon (Huso huso) — the world's largest freshwater fish and producer of the most valuable caviar — has experienced a 90%+ population decline in the Caspian since the 1970s. Overfishing is the primary documented cause, but habitat degradation, reduced river flows from upstream dams, and contamination are considered significant contributing factors. IUCN classifies the species as Critically Endangered.</p>
+    `
+  }
+];
+
+const initialComments = [
+  { name: 'Aibek N.', avatar: '#2e6da4', initial: 'AN', time: '2 hours ago', tag: 'Roads & Transport', text: 'The road on Satpaev Street near the central market has been a nightmare for years. They repaired it last October and by March there were potholes again. It costs the city money every single year but nothing changes fundamentally. We need full reconstruction, not patches.', likes: 14 },
+  { name: 'Gulnara S.', avatar: '#c0392b', initial: 'GS', time: '1 day ago', tag: 'Water & Sanitation', text: 'We live in Micro-district 7. Last winter we had no hot water for 3 weeks. The utility company said it was a "planned outage" but nobody told us. With a small child this is not acceptable. The pipes in our building haven\'t been touched since Soviet times.', likes: 27 },
+  { name: 'Kassym A.', avatar: '#27ae60', initial: 'KA', time: '3 days ago', tag: 'Environmental Issues', text: 'As someone who grew up in Atyrau, the smell of hydrogen sulfide is something we all know. But in the past 2 years it seems more frequent. Waking up at 2 AM because of the smell is not normal. Where is the environmental monitoring data? Is it public?', likes: 31 },
+  { name: 'Dinara M.', avatar: '#8e44ad', initial: 'DM', time: '5 days ago', tag: 'Housing & Urban Dev.', text: 'The building on Karatay Street where my parents live is from 1967. The city engineer inspected it in 2022 and said there were cracks in the foundation. Residents were told "monitoring is ongoing." Two years later, same answer. At what point does monitoring become action?', likes: 45 },
+  { name: 'Zhandos T.', avatar: '#16a085', initial: 'ZT', time: '1 week ago', tag: 'Roads & Transport', text: 'Every spring the road to the airport floods. Every spring. The solution is an elevated berm or improved drainage — it\'s not a mystery. The fact that this keeps happening is a planning failure, not a natural disaster. The money is there, the will is not.', likes: 19 },
+  { name: 'Fatima K.', avatar: '#d35400', initial: 'FK', time: '2 weeks ago', tag: 'Environmental Issues', text: 'I work in environmental monitoring. The 4 official air quality stations in Atyrau are mostly on the western side of the city. Prevailing winds come from the west, so these stations mainly measure clean air. On the eastern side near the industrial zone we have basically no continuous monitoring. It\'s a data gap, not a clean air result.', likes: 52 },
+  { name: 'Berik O.', avatar: '#2980b9', initial: 'BO', time: '3 weeks ago', tag: 'General Feedback', text: 'Thank you for this website. For the first time I see all the problems of Atyrau collected and explained in one place. I will share this with everyone I know. The authorities need to hear that ordinary people are paying attention and documenting what they see.', likes: 38 },
+  { name: 'Sania Zh.', avatar: '#7f8c8d', initial: 'SZ', time: '1 month ago', tag: 'Housing & Urban Dev.', text: 'The housing waiting list problem is real. I applied 7 years ago. My position has improved but I\'m still over 5,000th on the list. Meanwhile new luxury apartments are going up downtown. Who are those for? Not for families like mine who are actually from Atyrau.', likes: 41 },
+];
+
+// ========== COMMENTS ==========
+let comments = [...initialComments];
+let commentCount = comments.length;
+
+function renderComments() {
+  const list = document.getElementById('comment-list');
+  list.innerHTML = '';
+  comments.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'comment-card';
+    div.innerHTML = `
+      <div class="comment-tag">${c.tag}</div>
+      <div class="comment-header">
+        <div class="avatar" style="background:${c.avatar}">${c.initial}</div>
+        <div>
+          <div class="comment-author">${c.name}</div>
+          <div class="comment-time">${c.time}</div>
+        </div>
+      </div>
+      <div class="comment-text">${c.text}</div>
+      <div class="comment-actions">
+        <button class="com-btn" id="like-${i}" onclick="toggleLike(${i})">👍 <span id="likes-${i}">${c.likes}</span> Helpful</button>
+        <button class="com-btn" onclick="replyComment('${c.name}')">💬 Reply</button>
+        <button class="com-btn" onclick="shareComment()">↗ Share</button>
+      </div>`;
+    list.appendChild(div);
+  });
+  document.getElementById('comment-count').textContent = comments.length;
+}
+
+function toggleLike(i) {
+  comments[i].likes++;
+  document.getElementById('likes-' + i).textContent = comments[i].likes;
+  const btn = document.getElementById('like-' + i);
+  btn.classList.toggle('liked');
+}
+
+function replyComment(name) {
+  const textarea = document.getElementById('c-text');
+  textarea.focus();
+  textarea.value = `@${name} `;
+}
+
+function shareComment() { alert('Link copied to clipboard! (Simulation)'); }
+
+function addComment() {
+  const name = document.getElementById('c-name').value.trim();
+  const topic = document.getElementById('c-topic').value;
+  const text = document.getElementById('c-text').value.trim();
+  if (!name || !topic || text.length < 10) {
+    alert('Please fill in your name, select a topic, and write at least 10 characters.');
+    return;
+  }
+  const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+  const colors = ['#2e6da4','#c0392b','#27ae60','#8e44ad','#16a085','#d35400','#e67e22'];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  comments.unshift({ name, avatar: color, initial: initials, time: 'Just now', tag: topic, text, likes: 0 });
+  document.getElementById('c-name').value = '';
+  document.getElementById('c-topic').value = '';
+  document.getElementById('c-text').value = '';
+  document.getElementById('c-success').style.display = 'block';
+  setTimeout(() => document.getElementById('c-success').style.display = 'none', 3000);
+  renderComments();
+}
+
+// ========== BLOG ==========
+const blogColors = ['#1e3a6a','#0d2a4a','#0d2a1a','#2a1a05','#0a1a3a','#0d201a'];
+function renderBlog() {
+  const grid = document.getElementById('blog-grid');
+  grid.innerHTML = '';
+  blogPosts.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'blog-card';
+    card.innerHTML = `
+      <div class="blog-img" style="background:linear-gradient(135deg,${p.color},#0a1020)">
+        <span style="font-size:3.5rem;opacity:0.7">${p.icon}</span>
+      </div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-cat">${p.cat}</span>
+          <span>${p.date}</span>
+        </div>
+        <div class="blog-title">${p.title}</div>
+        <div class="blog-excerpt">${p.excerpt}</div>
+        <button class="blog-readmore" onclick="openBlogModal(${i})">Read Full Article →</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function openBlogModal(i) {
+  const p = blogPosts[i];
+  document.getElementById('modal-cat').textContent = p.cat;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-date').textContent = p.date;
+  document.getElementById('modal-author').textContent = 'By ' + p.author;
+  document.getElementById('modal-body').innerHTML = p.body;
+  document.getElementById('blog-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBlogModal(e) {
+  if (e.target === document.getElementById('blog-overlay')) closeBlogModalDirect();
+}
+
+function closeBlogModalDirect() {
+  document.getElementById('blog-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ========== MAP ==========
+function showMapDetail(name, type, desc) {
+  document.getElementById('detail-name').textContent = name;
+  document.getElementById('detail-type').textContent = type;
+  document.getElementById('detail-desc').textContent = desc;
+  document.getElementById('map-detail-panel').classList.add('active');
+}
+
+function closeMapDetail() {
+  document.getElementById('map-detail-panel').classList.remove('active');
+}
+
+// ========== CHARTS ==========
+function initCharts() {
+  const fontColor = '#445060';
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.color = fontColor;
+
+  // Bar chart
+  new Chart(document.getElementById('chart-bar'), {
+    type: 'bar',
+    data: {
+      labels: ['Roads', 'Water Mains', 'Sewerage', 'Housing Stock', 'Public Buildings', 'Bridges'],
+      datasets: [{
+        label: '% in poor/critical condition',
+        data: [68, 62, 55, 55, 38, 28],
+        backgroundColor: ['#e74c3c','#e67e22','#e67e22','#f39c12','#4a9fd4','#27ae60'],
+        borderRadius: 6, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#eef4fa' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // Line chart
+  new Chart(document.getElementById('chart-line'), {
+    type: 'line',
+    data: {
+      labels: ['2018','2019','2020','2021','2022','2023','2024'],
+      datasets: [
+        {
+          label: 'Actual Budget',
+          data: [12, 14, 10, 15, 18, 22, 24],
+          borderColor: '#4a9fd4', backgroundColor: 'rgba(74,159,212,0.1)',
+          fill: true, tension: 0.4, pointRadius: 5,
+        },
+        {
+          label: 'Estimated Need',
+          data: [45, 48, 52, 55, 60, 65, 70],
+          borderColor: '#e74c3c', backgroundColor: 'rgba(231,76,60,0.05)',
+          fill: true, tension: 0.4, borderDash: [6,3], pointRadius: 5,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: {
+        y: { ticks: { callback: v => v + 'B' }, grid: { color: '#eef4fa' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // Doughnut
+  new Chart(document.getElementById('chart-doughnut'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Roads & Transport', 'Water & Sanitation', 'Environmental', 'Housing', 'Other Utilities'],
+      datasets: [{
+        data: [34, 28, 18, 14, 6],
+        backgroundColor: ['#2e6da4','#4a9fd4','#27ae60','#e67e22','#7f8c8d'],
+        borderWidth: 0, hoverOffset: 8,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { padding: 12, usePointStyle: true } },
+      },
+      cutout: '65%',
+    }
+  });
+
+  // Pipe age bar
+  new Chart(document.getElementById('chart-pipe'), {
+    type: 'bar',
+    data: {
+      labels: ['Pre-1960', '1960–70', '1971–80', '1981–90', '1991–00', '2001–10', '2011–20', '2021+'],
+      datasets: [{
+        label: 'Pipeline length (km)',
+        data: [18, 95, 148, 112, 42, 65, 88, 31],
+        backgroundColor: (ctx) => {
+          const v = ctx.raw;
+          if (v > 100) return '#e74c3c';
+          if (v > 60) return '#e67e22';
+          return '#4a9fd4';
+        },
+        borderRadius: 4, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { ticks: { callback: v => v + 'km' }, grid: { color: '#eef4fa' } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+// ========== REPORT FORM ==========
+function submitReport() {
+  let valid = true;
+  const fields = [
+    { id: 'rf-name', err: 'err-name', check: v => v.trim().length > 1 },
+    { id: 'rf-email', err: 'err-email', check: v => v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+    { id: 'rf-type', err: 'err-type', check: v => v !== '' },
+    { id: 'rf-location', err: 'err-location', check: v => v.trim().length > 4 },
+    { id: 'rf-desc', err: 'err-desc', check: v => v.trim().length >= 20 },
+  ];
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    const err = document.getElementById(f.err);
+    if (!f.check(el.value)) { err.classList.add('show'); valid = false; }
+    else err.classList.remove('show');
+  });
+  if (!valid) return;
+  const ref = 'ATY-' + Date.now().toString(36).toUpperCase();
+  document.getElementById('ref-num').textContent = ref;
+  document.getElementById('rf-success').classList.add('show');
+  ['rf-name','rf-email','rf-type','rf-location','rf-desc'].forEach(id => document.getElementById(id).value = '');
+  setTimeout(() => document.getElementById('rf-success').classList.remove('show'), 8000);
+}
+
+// ========== SCROLL ANIMATIONS ==========
+function initScrollAnim() {
+  const els = document.querySelectorAll('.animate-in');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+}
+
+// ========== PROGRESS BAR ==========
+function initProgress() {
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+  });
+}
+
+// ========== MOBILE NAV ==========
+document.getElementById('mobile-btn').addEventListener('click', () => {
+  document.getElementById('nav-links').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+});
+
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded', () => {
+  renderComments();
+  renderBlog();
+  initCharts();
+  initScrollAnim();
+  initProgress();
+});
+</script>
+</body>
+</html>
